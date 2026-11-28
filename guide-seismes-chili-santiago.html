@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chili et Santiago | Comprendre les séismes et se protéger</title>
+    <meta name="description" content="Un guide pratique pour comprendre le risque sismique au Chili et connaître les bons réflexes à Santiago.">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        chile: {
+                            navy: '#0B192C',
+                            blue: '#1E3E62',
+                            red: '#D52B1E',
+                            redDark: '#A81D13',
+                            slate: '#F8FAFC'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Animations et styles personnalisés */
+        .hero-overlay {
+            background: linear-gradient(to right, rgba(11, 25, 44, 0.92) 0%, rgba(11, 25, 44, 0.75) 55%, rgba(11, 25, 44, 0.45) 100%);
+        }
+        @media (max-width: 768px) {
+            .hero-overlay {
+                background: linear-gradient(to bottom, rgba(11, 25, 44, 0.88) 0%, rgba(11, 25, 44, 0.82) 100%);
+            }
+        }
+        .fade-in {
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Personnalisation de la barre de défilement */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e3e62;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0b192c;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-chile-red selection:text-white">
+
+    <!-- Barre d'alerte supérieure style portail gouvernemental (SENAPRED) -->
+    <div class="bg-chile-navy text-white text-xs sm:text-sm py-2 px-4 border-b border-slate-700">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center space-x-2">
+                <span class="inline-block w-2.5 h-2.5 rounded-full bg-chile-red animate-pulse"></span>
+                <span class="font-semibold tracking-wide uppercase text-slate-200">CHILI • SANTIAGO — GUIDE PRATIQUE DE PRÉVENTION</span>
+            </div>
+            <div class="flex items-center space-x-4 text-slate-300">
+                <span><i class="fa-solid fa-phone-volume text-chile-red mr-1"></i> Urgences : <strong>131</strong> (SAMU) | <strong>132</strong> (Pompiers) | <strong>133</strong> (Carabineros)</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Principale -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <a href="#" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 rounded-lg bg-chile-navy flex items-center justify-center text-white shadow-md group-hover:bg-chile-red transition-colors">
+                        <i class="fa-solid fa-house-crack text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-lg text-chile-navy tracking-tight block leading-none">SISMO<span class="text-chile-red">CHILE</span></span>
+                        <span class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Prévention & Culture Sismique</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex space-x-8 items-center">
+                    <a href="#risque-sismique" class="text-sm font-semibold text-slate-600 hover:text-chile-navy transition-colors">Géologie & Santiago</a>
+                    <a href="#consignes" class="text-sm font-semibold text-slate-600 hover:text-chile-navy transition-colors">Consignes de Sécurité</a>
+                    <a href="#kit-urgence" class="text-sm font-semibold text-slate-600 hover:text-chile-navy transition-colors">Kit d'Urgence</a>
+                    <a href="#quiz-section" class="px-4 py-2 rounded-lg bg-chile-red hover:bg-chile-redDark text-white text-sm font-semibold shadow-sm transition-all flex items-center space-x-2">
+                        <i class="fa-solid fa-clipboard-question"></i>
+                        <span>Quiz (15 Questions)</span>
+                    </a>
+                </nav>
+
+                <!-- Bouton Menu Mobile -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none" aria-label="Menu">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Déroulant -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-4 space-y-2 shadow-lg">
+            <a href="#risque-sismique" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50">Géologie & Santiago</a>
+            <a href="#consignes" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50">Consignes de Sécurité</a>
+            <a href="#kit-urgence" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50">Kit d'Urgence</a>
+            <a href="#quiz-section" class="block px-3 py-2.5 rounded-lg text-base font-semibold bg-chile-red text-white text-center">Lancer le Quiz (15 Questions)</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION avec vue panoramique sur Santiago et la Cordillère des Andes -->
+    <section class="relative min-h-[600px] lg:min-h-[680px] flex items-center overflow-hidden bg-chile-navy">
+        <!-- Image de fond : Santiago du Chili & Costanera Center avec les Andes -->
+        <img 
+            src="https://images.unsplash.com/photo-1589909202802-8f4aadce1849?auto=format&fit=crop&w=2000&q=85" 
+            onerror="this.src='https://placehold.co/1920x1080/0B192C/FFFFFF?text=Santiago+du+Chili+%26+Cordillere+des+Andes'"
+            alt="Panorama de Santiago du Chili avec la tour Costanera Center et la Cordillère des Andes enneigée" 
+            class="absolute inset-0 w-full h-full object-cover object-center scale-105"
+        >
+        <div class="hero-overlay absolute inset-0"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs sm:text-sm font-medium mb-6">
+                    <i class="fa-solid fa-shield-halved text-chile-red"></i>
+                    <span>DOSSIER D’INFORMATION • RISQUES NATURELS</span>
+                </div>
+                
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight mb-6">
+                    Vivre et se protéger face aux <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 to-chile-red">séismes à Santiago</span>
+                </h1>
+                
+                <p class="text-base sm:text-lg lg:text-xl text-slate-200 leading-relaxed mb-8 font-light">
+                    Le Chili connaît régulièrement des séismes en raison de sa situation géologique. À Santiago, bien connaître les risques et les gestes à adopter permet de mieux se préparer.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#consignes" class="px-6 py-3.5 rounded-xl bg-chile-red hover:bg-chile-redDark text-white font-bold text-center shadow-lg shadow-red-900/30 transition-all flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-person-shelter"></i>
+                        <span>Consignes de Sécurité</span>
+                    </a>
+                    <a href="#quiz-section" class="px-6 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md text-white border border-white/30 font-semibold text-center transition-all flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-brain"></i>
+                        <span>Tester mes connaissances (15 Q)</span>
+                    </a>
+                </div>
+
+                <!-- Chiffres clés -->
+                <div class="grid grid-cols-3 gap-4 sm:gap-8 mt-12 pt-8 border-t border-white/15">
+                    <div>
+                        <p class="text-2xl sm:text-3xl font-extrabold text-white">9.5 <span class="text-sm font-normal text-red-400">Mw</span></p>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">Séisme de Valdivia (1960), le plus puissant enregistré</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl sm:text-3xl font-extrabold text-white">8 cm<span class="text-sm font-normal text-red-400">/an</span></p>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">Vitesse de subduction de la plaque de Nazca</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl sm:text-3xl font-extrabold text-white">7 millions</p>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">Habitants dans l’agglomération de Santiago</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 1 : COMPRENDRE LE RISQUE SISMIQUE AU CHILI & À SANTIAGO -->
+    <section id="risque-sismique" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- En-tête de section -->
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <span class="text-chile-red font-bold text-sm uppercase tracking-wider">Géodynamique & Urbanisme</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-chile-navy mt-2 mb-4">Pourquoi le Chili et Santiago tremblent-ils autant ?</h2>
+                <p class="text-slate-600 text-lg">
+                    La géographie spectaculaire du Chili, coincé entre l'océan Pacifique et la Cordillère des Andes, est le résultat direct d'une activité tectonique intense.
+                </p>
+            </div>
+
+            <!-- Grille explicative : Géologie + Spécificités de Santiago -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-20">
+                <div class="space-y-6">
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 rounded-xl bg-blue-100 text-chile-blue flex items-center justify-center shrink-0 text-xl">
+                                <i class="fa-solid fa-layer-group"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-chile-navy mb-2">La Subduction Nazca – Sud-Américaine</h3>
+                                <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                                    Au large des côtes chiliennes, la plaque océanique de <strong>Nazca</strong> glisse sous la plaque continentale <strong>sud-américaine</strong> à une vitesse d'environ 6,5 à 8 cm par an. Ce frottement accumule d'énormes tensions qui se libèrent brusquement sous forme de séismes majeurs.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 rounded-xl bg-red-100 text-chile-red flex items-center justify-center shrink-0 text-xl">
+                                <i class="fa-solid fa-city"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-chile-navy mb-2">Le Bassin de Santiago et la Faille de San Ramón</h3>
+                                <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                                    Santiago est construite dans une cuvette sédimentaire entourée de montagnes. Certains quartiers (comme Pudahuel ou Maipú) reposent sur des sols meubles qui peuvent amplifier les ondes sismiques. De plus, la <strong>faille active de San Ramón</strong> longe le pied de la Cordillère à l'est de la capitale (Las Condes, La Reina, Peñalolén).
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 text-xl">
+                                <i class="fa-solid fa-building-shield"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-chile-navy mb-2">Génie Parasismique de Pointe (Norme NCh433)</h3>
+                                <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                                    Le Chili applique des normes parasismiques, dont la NCh433, qui encadrent la conception des bâtiments. Elles visent à limiter les dommages et à réduire le risque d’effondrement lors de fortes secousses. La résistance varie toutefois selon l’âge, la conception et l’entretien de chaque construction.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Galerie Visuelle de Santiago -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="sm:col-span-2 relative rounded-2xl overflow-hidden shadow-lg group h-64 sm:h-72">
+                        <img 
+                            src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=1200&q=80" 
+                            onerror="this.src='https://placehold.co/800x500/1E3E62/FFFFFF?text=Quartier+Financier+Sanhattan+-+Santiago'"
+                            alt="Quartier financier de Santiago du Chili (Sanhattan)" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-chile-navy/90 via-transparent to-transparent flex items-end p-5">
+                            <div>
+                                <span class="px-2.5 py-1 bg-chile-red text-white text-xs font-bold rounded-md">Architecture Parasismique</span>
+                                <h4 class="text-white font-bold text-lg mt-1">Quartier "Sanhattan" & Costanera Center</h4>
+                                <p class="text-slate-200 text-xs">Des normes parasismiques encadrent la construction des immeubles récents.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative rounded-2xl overflow-hidden shadow-md group h-52">
+                        <img 
+                            src="https://images.unsplash.com/photo-1551279880-03041531948f?auto=format&fit=crop&w=800&q=80" 
+                            onerror="this.src='https://placehold.co/600x400/0B192C/FFFFFF?text=Cordillere+des+Andes+-+Santiago'"
+                            alt="La Cordillère des Andes surplombant Santiago" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-chile-navy/85 via-transparent to-transparent flex items-end p-4">
+                            <div>
+                                <h4 class="text-white font-bold text-sm">La Cordillère des Andes</h4>
+                                <p class="text-slate-200 text-xs">Chaîne forgée par la collision des plaques tectoniques.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative rounded-2xl overflow-hidden shadow-md group h-52">
+                        <img 
+                            src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=800&q=80" 
+                            onerror="this.src='https://placehold.co/600x400/1E3E62/FFFFFF?text=Centre+Historique+Santiago'"
+                            alt="Centre historique de Santiago du Chili" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-chile-navy/85 via-transparent to-transparent flex items-end p-4">
+                            <div>
+                                <h4 class="text-white font-bold text-sm">Centre Historique & Patrimoine</h4>
+                                <p class="text-slate-200 text-xs">Le patrimoine ancien peut être plus vulnérable aux secousses.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Frise Chronologique des Grands Séismes -->
+            <div class="bg-chile-navy rounded-3xl p-8 sm:p-10 text-white shadow-xl">
+                <h3 class="text-2xl font-bold mb-6 flex items-center">
+                    <i class="fa-solid fa-wave-square text-chile-red mr-3"></i>
+                    Séismes Historiques Marquants au Chili
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <div class="bg-white/10 backdrop-blur-sm p-5 rounded-2xl border border-white/10">
+                        <span class="text-red-400 font-extrabold text-sm">22 Mai 1960</span>
+                        <h4 class="text-xl font-bold mt-1">Valdivia • Mag 9.5</h4>
+                        <p class="text-slate-300 text-sm mt-2">Le séisme le plus puissant jamais enregistré par l'humanité. Il a provoqué un tsunami majeur traversant tout le Pacifique.</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm p-5 rounded-2xl border border-white/10">
+                        <span class="text-red-400 font-extrabold text-sm">3 Mars 1985</span>
+                        <h4 class="text-xl font-bold mt-1">Algarrobo • Mag 8.0</h4>
+                        <p class="text-slate-300 text-sm mt-2">A fortement touché Santiago et Valparaíso, entraînant une refonte majeure des normes de construction parasismique.</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm p-5 rounded-2xl border border-white/10">
+                        <span class="text-red-400 font-extrabold text-sm">27 Février 2010</span>
+                        <h4 class="text-xl font-bold mt-1">Maule (27F) • Mag 8.8</h4>
+                        <p class="text-slate-300 text-sm mt-2">Secousse de près de 3 minutes ressentie violemment à Santiago. A conduit à la création du système d'alerte mobile SAE.</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm p-5 rounded-2xl border border-white/10">
+                        <span class="text-red-400 font-extrabold text-sm">16 Septembre 2015</span>
+                        <h4 class="text-xl font-bold mt-1">Illapel • Mag 8.4</h4>
+                        <p class="text-slate-300 text-sm mt-2">Démonstration de l'efficacité de la culture sismique chilienne : évacuation rapide et nombre limité de victimes malgré la puissance.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2 : CONSIGNES DE SÉCURITÉ (AVANT, PENDANT, APRÈS) -->
+    <section id="consignes" class="py-20 bg-slate-100 border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-12">
+                <span class="text-chile-red font-bold text-sm uppercase tracking-wider">Protocole d'Action SENAPRED</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-chile-navy mt-2 mb-4">Consignes de Sécurité : Les Bons Réflexes</h2>
+                <p class="text-slate-600 text-lg">
+                    En cas de séisme à Santiago, la panique est le principal danger. Suivez ces trois étapes clés pour assurer votre sécurité et celle de vos proches.
+                </p>
+            </div>
+
+            <!-- Onglets Interactifs -->
+            <div class="flex flex-wrap justify-center gap-3 mb-10" role="tablist">
+                <button onclick="switchPhase('avant')" id="tab-avant" class="phase-tab px-6 py-3.5 rounded-xl font-bold text-sm sm:text-base transition-all bg-chile-navy text-white shadow-md flex items-center space-x-2">
+                    <i class="fa-solid fa-clipboard-check"></i>
+                    <span>1. AVANT le séisme</span>
+                </button>
+                <button onclick="switchPhase('pendant')" id="tab-pendant" class="phase-tab px-6 py-3.5 rounded-xl font-bold text-sm sm:text-base transition-all bg-white text-slate-700 hover:bg-slate-200 border border-slate-300 flex items-center space-x-2">
+                    <i class="fa-solid fa-triangle-exclamation text-chile-red"></i>
+                    <span>2. PENDANT le séisme</span>
+                </button>
+                <button onclick="switchPhase('apres')" id="tab-apres" class="phase-tab px-6 py-3.5 rounded-xl font-bold text-sm sm:text-base transition-all bg-white text-slate-700 hover:bg-slate-200 border border-slate-300 flex items-center space-x-2">
+                    <i class="fa-solid fa-kit-medical text-emerald-600"></i>
+                    <span>3. APRÈS le séisme</span>
+                </button>
+            </div>
+
+            <!-- Contenu des Onglets -->
+            <div id="phase-content" class="bg-white rounded-3xl p-6 sm:p-10 shadow-lg border border-slate-200 fade-in">
+                <!-- Le contenu initial ("Avant") est injecté par JS au chargement -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2B : CHECKLIST INTERACTIVE DU SAC D'URGENCE (MOCHILA DE EMERGENCIA) -->
+    <section id="kit-urgence" class="py-20 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-chile-navy to-chile-blue rounded-3xl p-8 sm:p-12 text-white shadow-2xl">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-8 pb-6 border-b border-white/15">
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-chile-red text-white text-xs font-bold uppercase tracking-wider">Préparation Autonome 72h</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold mt-2">Checklist : Votre "Mochila de Emergencia"</h2>
+                        <p class="text-slate-300 text-sm sm:text-base mt-1">Cochez les éléments déjà prêts dans votre sac d'urgence familial (autonomie recommandée de 3 jours).</p>
+                    </div>
+                    <!-- Jauge de préparation -->
+                    <div class="bg-white/10 backdrop-blur-md px-5 py-4 rounded-2xl border border-white/20 text-center min-w-[160px] w-full md:w-auto">
+                        <span class="text-xs uppercase tracking-wider text-slate-300 block">Niveau de Préparation</span>
+                        <span id="kit-percentage" class="text-3xl font-extrabold text-emerald-400">0%</span>
+                        <div class="w-full bg-slate-700 h-2 rounded-full mt-2 overflow-hidden">
+                            <div id="kit-progress-bar" class="bg-emerald-400 h-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Liste des éléments à cocher -->
+                <div id="kit-items-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Généré dynamiquement par JS -->
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-white/15 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-slate-300">
+                    <p><i class="fa-solid fa-lightbulb text-amber-400 mr-2"></i>Astuce : Placez ce sac près de la porte d'entrée et vérifiez les dates de péremption tous les 6 mois.</p>
+                    <button onclick="resetKit()" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors">
+                        Réinitialiser la liste
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3 : QUIZ INTERACTIF DE 15 QUESTIONS -->
+    <section id="quiz-section" class="py-20 bg-slate-100 border-t border-slate-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-chile-red font-bold text-sm uppercase tracking-wider">Évaluation des Connaissances</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-chile-navy mt-2 mb-4">Quiz Sécurité Sismique (15 Questions)</h2>
+                <p class="text-slate-600 text-lg">
+                    Testez vos réflexes et vos connaissances sur la géologie du Chili, les spécificités de Santiago et les consignes officielles.
+                </p>
+            </div>
+
+            <!-- Conteneur Principal du Quiz -->
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+                <!-- En-tête de progression du Quiz -->
+                <div id="quiz-header" class="bg-chile-navy text-white px-6 sm:px-8 py-5">
+                    <div class="flex justify-between items-center mb-3">
+                        <span id="question-counter" class="font-bold text-sm sm:text-base text-slate-200">Question 1 sur 15</span>
+                        <span id="score-badge" class="px-3 py-1 rounded-full bg-white/15 text-xs sm:text-sm font-semibold">Score : 0</span>
+                    </div>
+                    <div class="w-full bg-slate-700 h-2.5 rounded-full overflow-hidden">
+                        <div id="quiz-progress-bar" class="bg-chile-red h-full transition-all duration-300" style="width: 6.66%"></div>
+                    </div>
+                </div>
+
+                <!-- Zone de Question Active -->
+                <div id="quiz-body" class="p-6 sm:p-10">
+                    <div class="mb-2">
+                        <span id="question-category" class="inline-block px-3 py-1 rounded-md bg-blue-50 text-chile-blue text-xs font-bold uppercase tracking-wide">Catégorie</span>
+                    </div>
+                    <h3 id="question-text" class="text-xl sm:text-2xl font-bold text-chile-navy mb-6 leading-snug">
+                        Chargement de la question...
+                    </h3>
+
+                    <!-- Options de réponses -->
+                    <div id="options-container" class="space-y-3.5">
+                        <!-- Boutons générés par JS -->
+                    </div>
+
+                    <!-- Zone d'explication pédagogique (apparaît après réponse) -->
+                    <div id="feedback-box" class="hidden mt-6 p-5 rounded-2xl border fade-in">
+                        <div class="flex items-start space-x-3">
+                            <div id="feedback-icon" class="text-xl mt-0.5"></div>
+                            <div>
+                                <h4 id="feedback-title" class="font-bold text-base"></h4>
+                                <p id="feedback-explanation" class="text-sm mt-1 leading-relaxed"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bouton Suivant -->
+                    <div class="mt-8 flex justify-end">
+                        <button id="next-btn" onclick="nextQuestion()" class="hidden px-6 py-3 rounded-xl bg-chile-navy hover:bg-chile-blue text-white font-bold shadow-md transition-all flex items-center space-x-2">
+                            <span>Question suivante</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Écran des Résultats Finaux (caché pendant le quiz) -->
+                <div id="quiz-results" class="hidden p-8 sm:p-12 text-center fade-in">
+                    <div id="result-icon-wrapper" class="w-20 h-20 rounded-full mx-auto flex items-center justify-center text-4xl mb-6 shadow-lg">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-chile-navy mb-2">Quiz Terminé !</h3>
+                    <p class="text-slate-500 font-medium mb-6">Voici votre bilan de préparation sismique pour Santiago :</p>
+                    
+                    <div class="inline-block bg-slate-50 border border-slate-200 rounded-2xl px-8 py-5 mb-6">
+                        <span class="text-4xl sm:text-5xl font-extrabold text-chile-navy" id="final-score">0</span>
+                        <span class="text-2xl font-bold text-slate-400"> / 15</span>
+                        <p id="final-percentage" class="text-sm font-bold text-chile-red mt-1">0% de bonnes réponses</p>
+                    </div>
+
+                    <div id="result-message-box" class="max-w-xl mx-auto p-5 rounded-2xl bg-blue-50 border border-blue-200 text-chile-navy mb-8">
+                        <h4 id="result-rank" class="font-bold text-lg mb-1">Niveau</h4>
+                        <p id="result-description" class="text-sm text-slate-700 leading-relaxed"></p>
+                    </div>
+
+                    <button onclick="restartQuiz()" class="px-8 py-3.5 rounded-xl bg-chile-red hover:bg-chile-redDark text-white font-bold shadow-lg transition-all inline-flex items-center space-x-2">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span>Recommencer le Quiz</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PIED DE PAGE (Numéros d'urgence & Ressources officielles) -->
+    <footer class="bg-chile-navy text-slate-300 pt-16 pb-10 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-slate-800">
+                <!-- Colonne 1 : À propos -->
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-9 h-9 rounded-lg bg-chile-red flex items-center justify-center text-white">
+                            <i class="fa-solid fa-house-crack"></i>
+                        </div>
+                        <span class="font-extrabold text-xl text-white tracking-tight">SISMO<span class="text-chile-red">CHILE</span></span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Portail d'information et de sensibilisation aux risques sismiques au Chili et dans la Région Métropolitaine de Santiago. Conçu pour promouvoir une culture de prévention efficace auprès des résidents, étudiants et voyageurs.
+                    </p>
+                </div>
+
+                <!-- Colonne 2 : Numéros d'urgence au Chili -->
+                <div>
+                    <h4 class="text-white font-bold uppercase tracking-wider text-sm mb-4">Numéros d'Urgence au Chili (ABC)</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-center justify-between bg-white/5 px-4 py-2.5 rounded-lg border border-white/10">
+                            <span><i class="fa-solid fa-truck-medical text-chile-red mr-2"></i> <strong>SAMU</strong> (Ambulance)</span>
+                            <span class="font-extrabold text-white text-base">131</span>
+                        </li>
+                        <li class="flex items-center justify-between bg-white/5 px-4 py-2.5 rounded-lg border border-white/10">
+                            <span><i class="fa-solid fa-fire-extinguisher text-orange-400 mr-2"></i> <strong>Bomberos</strong> (Pompiers)</span>
+                            <span class="font-extrabold text-white text-base">132</span>
+                        </li>
+                        <li class="flex items-center justify-between bg-white/5 px-4 py-2.5 rounded-lg border border-white/10">
+                            <span><i class="fa-solid fa-shield-halved text-emerald-400 mr-2"></i> <strong>Carabineros</strong> (Police)</span>
+                            <span class="font-extrabold text-white text-base">133</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Colonne 3 : Organismes officiels -->
+                <div>
+                    <h4 class="text-white font-bold uppercase tracking-wider text-sm mb-4">Organismes Officiels de Référence</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><i class="fa-solid fa-check text-chile-red mr-2"></i><strong>SENAPRED</strong> : Service National de Prévention et de Réponse aux Désastres (ex-ONEMI).</li>
+                        <li><i class="fa-solid fa-check text-chile-red mr-2"></i><strong>CSN</strong> : Centre Sismologique National (Universidad de Chile).</li>
+                        <li><i class="fa-solid fa-check text-chile-red mr-2"></i><strong>SHOA</strong> : Service Hydrographique et Océanographique de la Marine (Alertes Tsunami).</li>
+                        <li><i class="fa-solid fa-check text-chile-red mr-2"></i><strong>SAE</strong> : Système d'Alerte d'Urgence sur téléphones mobiles.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-4">
+                <p>&copy; 2026 Portail Éducatif Sécurité Sismique Chili & Santiago. Contenu à vocation pédagogique.</p>
+                <p>En cas de séisme réel, suivez toujours les instructions officielles des autorités chiliennes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- LOGIQUE JAVASCRIPT COMPLÈTE -->
+    <script>
+        // ==========================================
+        // 1. GESTION DU MENU MOBILE
+        // ==========================================
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Fermer le menu mobile lors du clic sur un lien
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // ==========================================
+        // 2. ONGLETS DES CONSIGNES (AVANT / PENDANT / APRÈS)
+        // ==========================================
+        const phasesData = {
+            avant: {
+                title: "Avant le séisme : Préparer votre foyer et votre entourage",
+                subtitle: "La prévention commence bien avant que la terre ne tremble.",
+                badgeColor: "bg-blue-100 text-chile-blue",
+                cards: [
+                    {
+                        icon: "fa-map-location-dot",
+                        title: "Identifier les Zones Sûres",
+                        desc: "Repérez les murs porteurs, les piliers en béton armé et les meubles robustes loin des fenêtres, miroirs et luminaires suspendus."
+                    },
+                    {
+                        icon: "fa-screwdriver-wrench",
+                        title: "Sécuriser le Mobilier",
+                        desc: "Fixez solidement au mur les bibliothèques, chauffe-eau, téléviseurs et étagères lourdes. Placez les objets lourds sur les étagères basses."
+                    },
+                    {
+                        icon: "fa-people-roof",
+                        title: "Plan Familial & Point de Rencontre",
+                        desc: "Définissez un point de rassemblement extérieur dégagé (parc, place) et désignez un contact hors de Santiago pour centraliser les nouvelles."
+                    },
+                    {
+                        icon: "fa-valve",
+                        title: "Connaître les Coupures",
+                        desc: "Assurez-vous que chaque membre de la famille sait comment fermer les vannes principales de gaz, d'eau et le disjoncteur électrique."
+                    }
+                ]
+            },
+            pendant: {
+                title: "Pendant le séisme : Garder son calme et se protéger",
+                subtitle: "Les secousses peuvent durer de quelques secondes à plus de 2 minutes. Ne cédez pas à la panique.",
+                badgeColor: "bg-red-100 text-chile-red",
+                cards: [
+                    {
+                        icon: "fa-person-shelter",
+                        title: "À l'intérieur : Se baisser, s'abriter, s'agripper",
+                        desc: "Restez à l'intérieur ! Abritez-vous sous une table solide ou contre un mur porteur. Protégez votre tête et votre nuque avec vos bras. N'utilisez JAMAIS l'ascenseur."
+                    },
+                    {
+                        icon: "fa-tree-city",
+                        title: "À l'extérieur (Rues de Santiago)",
+                        desc: "Éloignez-vous immédiatement des façades vitrées (tours de bureaux), des balcons, des câbles électriques et des lampadaires. Rejoignez un espace ouvert."
+                    },
+                    {
+                        icon: "fa-train-subway",
+                        title: "Dans le Métro de Santiago",
+                        desc: "Restez calme à l'intérieur de la rame, tenez-vous fermement aux barres et suivez uniquement les consignes du personnel du Metro de Santiago. Ne descendez pas sur les voies."
+                    },
+                    {
+                        icon: "fa-car",
+                        title: "En voiture",
+                        desc: "Ralentissez progressivement, garez-vous sur le bas-côté loin des ponts, tunnels (ex: Costanera Norte) et panneaux. Restez dans le véhicule jusqu'à la fin de la secousse."
+                    }
+                ]
+            },
+            apres: {
+                title: "Après le séisme : Sécuriser, vérifier et s'informer",
+                subtitle: "Le danger ne s'arrête pas immédiatement : des répliques (réplicas) sont très fréquentes.",
+                badgeColor: "bg-emerald-100 text-emerald-700",
+                cards: [
+                    {
+                        icon: "fa-fire-flame-simple",
+                        title: "Vérifier les Installations & Évacuer",
+                        desc: "Si vous soupçonnez une fuite de gaz, ne touchez à aucun interrupteur et n’utilisez aucune flamme. Éloignez-vous et demandez de l’aide. Coupez les arrivées seulement si cela peut être fait sans danger. Si le bâtiment est endommagé, sortez prudemment par les escaliers."
+                    },
+                    {
+                        icon: "fa-comment-sms",
+                        title: "Privilégier les SMS et Internet",
+                        desc: "Les réseaux peuvent être encombrés. Envoyez un court message à vos proches et gardez les appels pour les situations urgentes."
+                    },
+                    {
+                        icon: "fa-arrows-rotate",
+                        title: "Se Préparer aux Répliques",
+                        desc: "Après un fort séisme au Chili, des dizaines de répliques peuvent survenir dans les heures et jours suivants. Restez vigilant et gardez vos chaussures près de vous."
+                    },
+                    {
+                        icon: "fa-water",
+                        title: "Si vous êtes sur la côte (Valparaíso / Viña del Mar)",
+                        desc: "Si le séisme vous empêche de tenir debout, évacuez immédiatement vers les hauteurs (cote 30 mètres minimum) sans attendre l'alerte officielle de tsunami."
+                    }
+                ]
+            }
+        };
+
+        function switchPhase(phaseKey) {
+            // Mise à jour du style des boutons
+            document.querySelectorAll('.phase-tab').forEach(btn => {
+                btn.classList.remove('bg-chile-navy', 'text-white', 'shadow-md');
+                btn.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-300');
+            });
+            const activeBtn = document.getElementById(`tab-${phaseKey}`);
+            activeBtn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-300');
+            activeBtn.classList.add('bg-chile-navy', 'text-white', 'shadow-md');
+
+            // Injection du contenu
+            const data = phasesData[phaseKey];
+            const container = document.getElementById('phase-content');
+            
+            container.classList.remove('fade-in');
+            void container.offsetWidth; // Force reflow pour relancer l'animation
+            container.classList.add('fade-in');
+
+            container.innerHTML = `
+                <div class="mb-8 pb-6 border-b border-slate-100">
+                    <h3 class="text-2xl font-extrabold text-chile-navy">${data.title}</h3>
+                    <p class="text-slate-600 mt-1">${data.subtitle}</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    ${data.cards.map(card => `
+                        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-chile-blue/40 transition-all">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 rounded-xl ${data.badgeColor} flex items-center justify-center shrink-0 text-xl">
+                                    <i class="fa-solid ${card.icon}"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg text-chile-navy mb-2">${card.title}</h4>
+                                    <p class="text-slate-600 text-sm leading-relaxed">${card.desc}</p>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // 3. CHECKLIST INTERACTIVE DU SAC D'URGENCE
+        // ==========================================
+        const kitItems = [
+            { id: 'eau', label: 'Eau potable (2 litres par personne et par jour)', icon: 'fa-bottle-water' },
+            { id: 'nourriture', label: 'Nourriture non périssable (conserves, barres énergétiques)', icon: 'fa-can-food' },
+            { id: 'lampe', label: 'Lampe de poche LED + piles de rechange', icon: 'fa-flashlight' },
+            { id: 'radio', label: 'Radio portable à piles (pour écouter les consignes officielles)', icon: 'fa-radio' },
+            { id: 'secours', label: 'Trousse de premiers secours & médicaments personnels', icon: 'fa-kit-medical' },
+            { id: 'papiers', label: 'Copies des pièces d\'identité (Cédula / Passeport) en pochette étanche', icon: 'fa-id-card' },
+            { id: 'argent', label: 'Argent liquide en petites coupures (pesos chiliens)', icon: 'fa-money-bill-wave' },
+            { id: 'batterie', label: 'Batterie externe (Powerbank) chargée + câble USB', icon: 'fa-battery-full' },
+            { id: 'sifflet', label: 'Sifflet de détresse (pour signaler sa position sous des décombres)', icon: 'fa-bullhorn' },
+            { id: 'vetements', label: 'Vêtements chauds, couverture de survie et gants de travail', icon: 'fa-shirt' }
+        ];
+
+        let checkedItems = new Set();
+
+        function renderKitChecklist() {
+            const grid = document.getElementById('kit-items-grid');
+            grid.innerHTML = kitItems.map(item => {
+                const isChecked = checkedItems.has(item.id);
+                return `
+                    <label onclick="toggleKitItem('${item.id}')" class="cursor-pointer flex items-center p-4 rounded-xl border transition-all select-none ${
+                        isChecked 
+                        ? 'bg-emerald-500/20 border-emerald-400 text-white' 
+                        : 'bg-white/5 border-white/15 hover:bg-white/10 text-slate-200'
+                    }">
+                        <div class="w-6 h-6 rounded-md flex items-center justify-center mr-3.5 shrink-0 transition-colors ${
+                            isChecked ? 'bg-emerald-400 text-chile-navy' : 'border-2 border-slate-400'
+                        }">
+                            ${isChecked ? '<i class="fa-solid fa-check text-sm font-bold"></i>' : ''}
+                        </div>
+                        <span class="text-sm font-medium leading-snug">${item.label}</span>
+                    </label>
+                `;
+            }).join('');
+
+            // Mise à jour de la jauge
+            const percentage = Math.round((checkedItems.size / kitItems.length) * 100);
+            document.getElementById('kit-percentage').textContent = `${percentage}%`;
+            document.getElementById('kit-progress-bar').style.width = `${percentage}%`;
+        }
+
+        function toggleKitItem(id) {
+            if (checkedItems.has(id)) {
+                checkedItems.delete(id);
+            } else {
+                checkedItems.add(id);
+            }
+            renderKitChecklist();
+        }
+
+        function resetKit() {
+            checkedItems.clear();
+            renderKitChecklist();
+        }
+
+        // ==========================================
+        // 4. QUIZ INTERACTIF DE 15 QUESTIONS
+        // ==========================================
+        const quizQuestions = [
+            {
+                category: "Géologie du Chili",
+                question: "1. Quelle est la principale cause géologique des fréquents séismes au Chili ?",
+                options: [
+                    "L'activité volcanique uniquement",
+                    "La subduction de la plaque de Nazca sous la plaque sud-américaine",
+                    "L'érosion de la Cordillère des Andes",
+                    "La séparation des plaques Pacifique et Atlantique"
+                ],
+                correct: 1,
+                explanation: "La plaque océanique de Nazca plonge sous la plaque continentale sud-américaine à environ 6,5 à 8 cm par an, accumulant une immense énergie sismique."
+            },
+            {
+                category: "Histoire Sismique",
+                question: "2. Quelle a été la magnitude du séisme de Valdivia en 1960, le plus puissant jamais enregistré ?",
+                options: [
+                    "8.2 Mw",
+                    "8.8 Mw",
+                    "9.1 Mw",
+                    "9.5 Mw"
+                ],
+                correct: 3,
+                explanation: "Le 22 mai 1960, le séisme de Valdivia a atteint une magnitude de 9.5 sur l'échelle de moment, libérant une énergie colossale."
+            },
+            {
+                category: "Géographie de Santiago",
+                question: "3. Quelle faille géologique active longe le piémont est de Santiago (Las Condes, La Reina, Peñalolén) ?",
+                options: [
+                    "La faille de San Andreas",
+                    "La faille de San Ramón",
+                    "La faille d'Atacama",
+                    "La faille de Magallanes"
+                ],
+                correct: 1,
+                explanation: "La faille de San Ramón est une faille inverse active située au pied de la Cordillère des Andes, directement à l'est de l'agglomération de Santiago."
+            },
+            {
+                category: "Consignes Pendant le Séisme",
+                question: "4. Vous êtes au 12e étage d'un immeuble à Santiago quand un fort séisme débute. Que faites-vous en priorité ?",
+                options: [
+                    "Vous courez prendre l'ascenseur pour descendre au rez-de-chaussée",
+                    "Vous ouvrez la fenêtre pour appeler à l'aide",
+                    "Vous vous baissez, vous vous abritez sous un meuble solide et vous vous agrippez",
+                    "Vous descendez les escaliers en courant pendant que ça tremble"
+                ],
+                correct: 2,
+                explanation: "Il ne faut jamais utiliser l'ascenseur ni courir dans les escaliers pendant les secousses. Abritez-vous sur place loin des vitres."
+            },
+            {
+                category: "Transports à Santiago",
+                question: "5. Que devez-vous faire si un séisme survient alors que vous voyagez dans le Métro de Santiago ?",
+                options: [
+                    "Forcer l'ouverture des portes et marcher sur les rails",
+                    "Rester calme à l'intérieur de la rame, vous tenir aux barres et attendre les instructions du personnel",
+                    "Sauter sur le quai immédiatement",
+                    "Allumer un briquet pour éclairer le wagon"
+                ],
+                correct: 1,
+                explanation: "Dans une rame, restez à l’intérieur, tenez-vous et attendez les consignes du personnel. Ne tentez pas de rejoindre les voies par vous-même."
+            },
+            {
+                category: "Normes de Construction",
+                question: "6. Comment les gratte-ciels modernes de Santiago (comme la Gran Torre Santiago) résistent-ils aux séismes ?",
+                options: [
+                    "Ils sont construits uniquement en bois léger",
+                    "Des structures calculées selon les normes parasismiques chiliennes",
+                    "Ils reposent sur des coussins d'air comprimé",
+                    "Ils n'ont pas de fondations profondes"
+                ],
+                correct: 1,
+                explanation: "La norme chilienne NCh433 impose des structures flexibles équipées de dissipateurs sismiques qui absorbent les oscillations sans rompre."
+            },
+            {
+                category: "Consignes Après le Séisme",
+                question: "7. Immédiatement après une forte secousse à domicile, quel réflexe permet d'éviter un incendie ou une explosion ?",
+                options: [
+                    "Allumer une bougie pour vérifier l'état des murs",
+                    "Fermer la vanne de gaz et couper le disjoncteur électrique",
+                    "Allumer la cuisinière pour tester si le gaz fonctionne",
+                    "Appeler tous ses contacts en appel vidéo"
+                ],
+                correct: 1,
+                explanation: "Les fuites de gaz sont fréquentes après un séisme. Coupez le gaz et l'électricité, et n'utilisez jamais de flamme nue."
+            },
+            {
+                category: "Communications d'Urgence",
+                question: "8. Pourquoi les autorités chiliennes (SENAPRED) recommandent-elles d'envoyer des SMS plutôt que de passer des appels après un séisme ?",
+                options: [
+                    "Parce que les appels sont payants en cas d'urgence",
+                    "Pour éviter la saturation des réseaux téléphoniques nécessaires aux secours",
+                    "Parce que les antennes relais sont coupées pendant 48h",
+                    "Pour économiser la batterie des antennes satellites"
+                ],
+                correct: 1,
+                explanation: "Après un séisme, les réseaux peuvent être encombrés. Les messages écrits sont souvent plus pratiques que les appels, sauf en cas d’urgence nécessitant une intervention."
+            },
+            {
+                category: "Alertes & Organismes",
+                question: "9. Quel organisme officiel a remplacé l'ONEMI au Chili pour gérer la prévention et la réponse aux désastres ?",
+                options: [
+                    "SHOA",
+                    "SENAPRED",
+                    "CONAF",
+                    "SERNAGEOMIN"
+                ],
+                correct: 1,
+                explanation: "Depuis janvier 2023, le SENAPRED (Servicio Nacional de Prevención y Respuesta ante Desastres) remplace l'ancienne ONEMI."
+            },
+            {
+                category: "Préparation (Mochila de Emergencia)",
+                question: "10. Quelle quantité d'eau potable est recommandée dans le sac d'urgence familial ?",
+                options: [
+                    "0,5 litre au total pour toute la famille",
+                    "2 litres par personne et par jour (pour 3 jours)",
+                    "Uniquement de l'eau gazeuse",
+                    "10 litres par heure"
+                ],
+                correct: 1,
+                explanation: "Une autonomie de 72 heures (3 jours) est recommandée, soit environ 2 litres d'eau potable par personne et par jour."
+            },
+            {
+                category: "Risque Tsunami (Côte proche de Santiago)",
+                question: "11. Si vous êtes en excursion à Valparaíso ou Viña del Mar et ressentez un séisme qui vous empêche de tenir debout, que devez-vous faire ?",
+                options: [
+                    "Attendre 30 minutes sur la plage pour voir si la mer se retire",
+                    "Évacuer immédiatement à pied vers une zone située à au moins 30 mètres d'altitude",
+                    "Prendre votre voiture pour longer le bord de mer",
+                    "Rester dans un parking souterrain près du port"
+                ],
+                correct: 1,
+                explanation: "Sur la côte chilienne, un séisme fort (qui empêche de rester debout) est une alerte naturelle de tsunami. Évacuez vers les hauteurs (cote 30 m) sans attendre."
+            },
+            {
+                category: "Numéros d'Urgence",
+                question: "12. Au Chili, quel numéro d'urgence devez-vous composer pour joindre les Pompiers (Bomberos) ?",
+                options: [
+                    "131",
+                    "132",
+                    "133",
+                    "911"
+                ],
+                correct: 1,
+                explanation: "Au Chili, le code ABC des urgences est simple : 131 (Ambulance/SAMU), 132 (Bomberos/Pompiers), 133 (Carabineros/Police)."
+            },
+            {
+                category: "Sécurité Routière",
+                question: "13. Vous conduisez sur une autoroute urbaine à Santiago (ex: Autopista Central) pendant un séisme. Quelle est la bonne attitude ?",
+                options: [
+                    "Accélérer pour sortir de la ville au plus vite",
+                    "Vous arrêter sous un pont pour vous protéger",
+                    "Ralentir, vous garer sur le bas-côté loin des ponts et panneaux, et rester dans la voiture",
+                    "Abandonner votre véhicule au milieu de la voie"
+                ],
+                correct: 2,
+                explanation: "Les ponts, viaducs et panneaux de signalisation peuvent chuter. Garez-vous dans un endroit dégagé et restez à l'intérieur du véhicule."
+            },
+            {
+                category: "Phénomènes Post-Sismiques",
+                question: "14. Comment appelle-t-on les secousses secondaires qui suivent un séisme principal au Chili ?",
+                options: [
+                    "Des répliques (réplicas)",
+                    "Des cyclones telluriques",
+                    "Des ondes P uniquement",
+                    "Des failles inverses"
+                ],
+                correct: 0,
+                explanation: "Les répliques (réplicas) sont le réajustement de la croûte terrestre après la rupture principale. Elles peuvent être fortes et nécessitent de rester vigilant."
+            },
+            {
+                category: "Système d'Alerte Mobile",
+                question: "15. Quel système envoie une alerte sonore stridente directement sur les téléphones portables au Chili en cas d'urgence majeure ?",
+                options: [
+                    "Le système SAE (Sistema de Alerta de Emergencia)",
+                    "Le GPS Santiago",
+                    "Le réseau Wi-Fi municipal",
+                    "L'application MetroRed"
+                ],
+                correct: 0,
+                explanation: "Le système SAE (Sistema de Alerta de Emergencia) diffuse gratuitement des messages d'alerte géolocalisés sur tous les téléphones compatibles au Chili."
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let answeredCurrent = false;
+
+        function loadQuestion() {
+            answeredCurrent = false;
+            const q = quizQuestions[currentQuestionIndex];
+
+            // Mise à jour de l'en-tête
+            document.getElementById('question-counter').textContent = `Question ${currentQuestionIndex + 1} sur ${quizQuestions.length}`;
+            document.getElementById('score-badge').textContent = `Score : ${score}`;
+            const progressPercent = ((currentQuestionIndex + 1) / quizQuestions.length) * 100;
+            document.getElementById('quiz-progress-bar').style.width = `${progressPercent}%`;
+
+            // Texte et catégorie
+            document.getElementById('question-category').textContent = q.category;
+            document.getElementById('question-text').textContent = q.question;
+
+            // Réinitialisation du feedback et bouton suivant
+            document.getElementById('feedback-box').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+
+            // Génération des options
+            const optionsContainer = document.getElementById('options-container');
+            const letters = ['A', 'B', 'C', 'D'];
+            optionsContainer.innerHTML = q.options.map((opt, idx) => `
+                <button 
+                    onclick="selectOption(${idx})" 
+                    id="option-${idx}"
+                    class="option-btn w-full text-left p-4 sm:p-5 rounded-2xl border-2 border-slate-200 hover:border-chile-blue hover:bg-blue-50/40 transition-all flex items-center space-x-4 group"
+                >
+                    <span class="w-9 h-9 rounded-xl bg-slate-100 group-hover:bg-chile-navy group-hover:text-white text-chile-navy font-bold flex items-center justify-center shrink-0 transition-colors">
+                        ${letters[idx]}
+                    </span>
+                    <span class="font-medium text-slate-800 text-sm sm:text-base">${opt}</span>
+                </button>
+            `).join('');
+        }
+
+        function selectOption(selectedIndex) {
+            if (answeredCurrent) return;
+            answeredCurrent = true;
+
+            const q = quizQuestions[currentQuestionIndex];
+            const isCorrect = selectedIndex === q.correct;
+
+            if (isCorrect) {
+                score++;
+                document.getElementById('score-badge').textContent = `Score : ${score}`;
+            }
+
+            // Styliser toutes les options
+            q.options.forEach((_, idx) => {
+                const btn = document.getElementById(`option-${idx}`);
+                btn.disabled = true;
+                btn.classList.remove('hover:border-chile-blue', 'hover:bg-blue-50/40');
+
+                if (idx === q.correct) {
+                    btn.classList.remove('border-slate-200');
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50');
+                    btn.querySelector('span:first-child').classList.remove('bg-slate-100', 'text-chile-navy');
+                    btn.querySelector('span:first-child').classList.add('bg-emerald-500', 'text-white');
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.remove('border-slate-200');
+                    btn.classList.add('border-chile-red', 'bg-red-50');
+                    btn.querySelector('span:first-child').classList.remove('bg-slate-100', 'text-chile-navy');
+                    btn.querySelector('span:first-child').classList.add('bg-chile-red', 'text-white');
+                } else {
+                    btn.classList.add('opacity-60');
+                }
+            });
+
+            // Afficher l'explication
+            const feedbackBox = document.getElementById('feedback-box');
+            const feedbackIcon = document.getElementById('feedback-icon');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackExplanation = document.getElementById('feedback-explanation');
+
+            feedbackBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-900', 'bg-red-50', 'border-red-200', 'text-red-900');
+
+            if (isCorrect) {
+                feedbackBox.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-900');
+                feedbackIcon.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600"></i>';
+                feedbackTitle.textContent = "Bonne réponse !";
+            } else {
+                feedbackBox.classList.add('bg-red-50', 'border-red-200', 'text-red-900');
+                feedbackIcon.innerHTML = '<i class="fa-solid fa-circle-xmark text-chile-red"></i>';
+                feedbackTitle.textContent = "Réponse incorrecte";
+            }
+
+            feedbackExplanation.textContent = q.explanation;
+
+            // Afficher le bouton Suivant ou Terminer
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.classList.remove('hidden');
+            if (currentQuestionIndex === quizQuestions.length - 1) {
+                nextBtn.innerHTML = '<span>Voir mon résultat final</span><i class="fa-solid fa-flag-checkered"></i>';
+            } else {
+                nextBtn.innerHTML = '<span>Question suivante</span><i class="fa-solid fa-arrow-right"></i>';
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < quizQuestions.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quiz-header').classList.add('hidden');
+            document.getElementById('quiz-body').classList.add('hidden');
+            document.getElementById('quiz-results').classList.remove('hidden');
+
+            const percentage = Math.round((score / quizQuestions.length) * 100);
+            document.getElementById('final-score').textContent = score;
+            document.getElementById('final-percentage').textContent = `${percentage}% de bonnes réponses`;
+
+            const iconWrapper = document.getElementById('result-icon-wrapper');
+            const rankEl = document.getElementById('result-rank');
+            const descEl = document.getElementById('result-description');
+
+            if (score >= 13) {
+                iconWrapper.className = "w-20 h-20 rounded-full mx-auto flex items-center justify-center text-4xl mb-6 shadow-lg bg-emerald-100 text-emerald-600";
+                rankEl.textContent = "Expert en Résilience Sismique !";
+                descEl.textContent = "Félicitations ! Vous maîtrisez parfaitement la géologie du Chili et les consignes de sécurité de Santiago. Vous êtes prêt à réagir avec sang-froid et à aider votre entourage.";
+            } else if (score >= 9) {
+                iconWrapper.className = "w-20 h-20 rounded-full mx-auto flex items-center justify-center text-4xl mb-6 shadow-lg bg-blue-100 text-chile-blue";
+                rankEl.textContent = "Bon Niveau de Préparation";
+                descEl.textContent = "Vous connaissez l'essentiel des bons réflexes face aux séismes. Relisez les quelques points manqués ci-dessus pour être 100% prêt à Santiago.";
+            } else {
+                iconWrapper.className = "w-20 h-20 rounded-full mx-auto flex items-center justify-center text-4xl mb-6 shadow-lg bg-red-100 text-chile-red";
+                rankEl.textContent = "Préparation à Renforcer";
+                descEl.textContent = "Au Chili, connaître les consignes de sécurité est vital. Prenez quelques minutes pour parcourir les sections 'Consignes de Sécurité' et 'Kit d'Urgence', puis retentez le quiz !";
+            }
+        }
+
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            document.getElementById('quiz-results').classList.add('hidden');
+            document.getElementById('quiz-header').classList.remove('hidden');
+            document.getElementById('quiz-body').classList.remove('hidden');
+            loadQuestion();
+        }
+
+        // Initialisation au chargement de la page
+        window.addEventListener('DOMContentLoaded', () => {
+            switchPhase('avant');
+            renderKitChecklist();
+            loadQuestion();
+        });
+    </script>
+
+    <div class="max-w-7xl mx-auto px-4 py-8 text-xs text-slate-500">
+        <p><strong>Pour aller plus loin :</strong> consultez les consignes actualisées du <a class="underline" href="https://www.senapred.cl/" target="_blank" rel="noopener">SENAPRED</a> et les informations sismologiques du <a class="underline" href="https://www.sismologia.cl/" target="_blank" rel="noopener">Centro Sismológico Nacional</a>. Ce site est un support éducatif et ne remplace pas les consignes des autorités.</p>
+    </div>
+</body>
+</html>
