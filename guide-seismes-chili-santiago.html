@@ -8,101 +8,275 @@
 <title>Santiago et les séismes | Prévention — ESJM</title>
 <style>
 :root{--navy:#12304a;--blue:#1f5b85;--red:#b8322a;--paper:#f3f5f7;--ink:#202b36;--muted:#566575;--line:#d5dce3;--gold:#a77a3d;--white:#fff;--max:1120px}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Arial,Helvetica,sans-serif}
-a{color:inherit}button{font:inherit;cursor:pointer}.topline{height:5px;background:var(--red)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Arial,Helvetica,sans-serif}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.topline{height:5px;background:var(--red)}
 header{position:sticky;top:0;z-index:10;background:#fffffff5;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.credit-strip{background:var(--navy);color:#fff;text-align:right;padding:5px max(22px,calc((100% - var(--max))/2 + 22px));font-size:11px;font-weight:700;letter-spacing:.04em}
 .nav{max-width:var(--max);margin:auto;padding:10px 22px;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}.brand-mark{width:54px;height:44px;display:grid;place-items:center;background:var(--navy);color:white;font-weight:800;font-size:14px;border-radius:4px}.brand b{display:block;color:var(--navy);font-size:13px;letter-spacing:.04em}.brand small{display:block;color:var(--muted);font-size:10px}
-nav{display:flex;gap:22px;align-items:center}nav a{text-decoration:none;color:#34485a;font-size:12px;font-weight:700}nav a:hover{color:var(--red)}
-.actions{display:flex;gap:8px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 15px;border:0;border-radius:5px;background:var(--navy);color:white;text-decoration:none;font-size:12px;font-weight:700}.btn.red{background:var(--red)}.btn.light{background:white;color:var(--navy);border:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand-logo{width:54px;height:54px;object-fit:contain;display:block}
+.brand b{display:block;color:var(--navy);font-size:13px;letter-spacing:.04em}
+.brand small{display:block;color:var(--muted);font-size:10px}
+nav{display:flex;gap:22px;align-items:center}
+nav a{text-decoration:none;color:#34485a;font-size:12px;font-weight:700}
+nav a:hover{color:var(--red)}
+.actions{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 15px;border:0;border-radius:5px;background:var(--navy);color:white;text-decoration:none;font-size:12px;font-weight:700}
+.btn.red{background:var(--red)}
+.btn.light{background:white;color:var(--navy);border:1px solid var(--line)}
 #menu{display:none;background:white;border:1px solid var(--line);padding:8px 12px;border-radius:5px}
-.hero{position:relative;min-height:480px;display:flex;align-items:center;color:white;background:var(--navy);overflow:hidden}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c2035ed 0%,#0c2035c9 56%,#0c20354d),url("https://images.unsplash.com/photo-1589909202802-8f4aadce1849?auto=format&fit=crop&w=2200&q=88") center 48%/cover}
-.hero-inner{position:relative;max-width:var(--max);width:100%;margin:auto;padding:72px 22px}.eyebrow{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#f0c99b}
-h1{max-width:760px;font-size:clamp(38px,6vw,68px);line-height:1.07;margin:18px 0;font-weight:800}h1 span{color:#d6e5f1}.hero p{max-width:650px;color:#e0e8ef;font-size:17px}.hero-buttons{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.wrap{max-width:var(--max);margin:auto;padding:0 22px}.section{padding:72px 0}.white{background:white}.section-head{max-width:760px;margin-bottom:30px}.kicker{color:var(--red);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.1em}h2{font-size:clamp(28px,4vw,42px);line-height:1.15;color:var(--navy);margin:8px 0 12px}.intro{color:var(--muted);margin:0;font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:white;border:1px solid var(--line);border-radius:8px;padding:22px;box-shadow:0 2px 10px #10283d0b}.card h3{margin:8px 0;color:var(--navy);font-size:19px}.card p{margin:0;color:var(--muted);font-size:14px}.icon{font-size:25px}
+.hero{position:relative;min-height:480px;display:flex;align-items:center;color:white;background:var(--navy);overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c2035ed 0%,#0c2035c9 56%,#0c20354d),url("https://images.unsplash.com/photo-1589909202802-8f4aadce1849?auto=format&fit=crop&w=2200&q=88") center 48%/cover}
+.hero-inner{position:relative;max-width:var(--max);width:100%;margin:auto;padding:72px 22px}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#f0c99b}
+h1{max-width:760px;font-size:clamp(38px,6vw,68px);line-height:1.07;margin:18px 0;font-weight:800}
+h1 span{color:#d6e5f1}
+.hero p{max-width:650px;color:#e0e8ef;font-size:17px}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.wrap{max-width:var(--max);margin:auto;padding:0 22px}
+.section{padding:72px 0}
+.white{background:white}
+.section-head{max-width:760px;margin-bottom:30px}
+.kicker{color:var(--red);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.1em}
+h2{font-size:clamp(28px,4vw,42px);line-height:1.15;color:var(--navy);margin:8px 0 12px}
+.intro{color:var(--muted);margin:0;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:white;border:1px solid var(--line);border-radius:8px;padding:22px;box-shadow:0 2px 10px #10283d0b}
+.card h3{margin:8px 0;color:var(--navy);font-size:19px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.icon{font-size:25px}
 .fact{margin-top:20px;padding:18px 20px;background:#edf3f7;border-left:4px solid var(--blue);border-radius:4px;color:#34485a;font-size:14px}
 .emergency{background:#fff;border:2px solid #e1b5ae;border-radius:9px;overflow:hidden;box-shadow:0 8px 24px #10283d10}
-.emergency-head{padding:20px 24px;background:#fff3f1;border-bottom:1px solid #efd4d0}.emergency-head strong{color:#8f251f;font-size:19px}.emergency-head p{margin:4px 0 0;color:#684c49;font-size:13px}
-.numbers{display:grid;grid-template-columns:repeat(4,1fr)}.number-card{padding:20px;text-align:center;border-right:1px solid var(--line)}.number-card:last-child{border:0}.number-card b{display:block;color:var(--red);font-size:38px;line-height:1.1}.number-card span{display:block;margin-top:7px;font-weight:700;color:var(--navy);font-size:13px}.number-card small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.emergency-head{padding:20px 24px;background:#fff3f1;border-bottom:1px solid #efd4d0}
+.emergency-head strong{color:#8f251f;font-size:19px}
+.emergency-head p{margin:4px 0 0;color:#684c49;font-size:13px}
+.numbers{display:grid;grid-template-columns:repeat(4,1fr)}
+.number-card{padding:20px;text-align:center;border-right:1px solid var(--line)}
+.number-card:last-child{border:0}
+.number-card b{display:block;color:var(--red);font-size:38px;line-height:1.1}
+.number-card span{display:block;margin-top:7px;font-weight:700;color:var(--navy);font-size:13px}
+.number-card small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
 .note{padding:14px 20px;background:#f7f8fa;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
-.protocol{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.step{background:#fff;border:1px solid var(--line);border-top:5px solid var(--blue);border-radius:7px;padding:22px}.step:nth-child(2){border-top-color:var(--red)}.step:nth-child(3){border-top-color:var(--gold)}.step h3{margin:5px 0 12px;color:var(--navy);font-size:20px}.step ul{padding-left:19px;margin:0;color:#465565;font-size:13px}.step li{margin:0 0 9px}.step .label{font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
-.comms{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:stretch}.comms .card{height:100%}.comms ul{padding-left:19px;color:var(--muted);font-size:14px}.comms li{margin:0 0 10px}.highlight{background:var(--navy);color:white;border-radius:8px;padding:25px}.highlight h3{margin:0 0 12px;font-size:22px}.highlight p{color:#d7e0e8;font-size:14px}.highlight a{color:#fff}
-.links{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.source{padding:18px;background:var(--navy);border-radius:7px;color:white;text-decoration:none}.source b{display:block;font-size:16px}.source span{display:block;color:#d0dbe4;font-size:12px;margin-top:5px}.source:hover{background:var(--blue)}
-footer{background:#10283d;color:#d3dce5;padding:28px 22px}.footer-inner{max-width:var(--max);margin:auto;display:flex;justify-content:space-between;gap:18px;align-items:center}.footer-inner strong{color:white}.footer-inner small{font-size:11px}
+.protocol{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{background:#fff;border:1px solid var(--line);border-top:5px solid var(--blue);border-radius:7px;padding:22px}
+.step:nth-child(2){border-top-color:var(--red)}
+.step:nth-child(3){border-top-color:var(--gold)}
+.step h3{margin:5px 0 12px;color:var(--navy);font-size:20px}
+.step ul{padding-left:19px;margin:0;color:#465565;font-size:13px}
+.step li{margin:0 0 9px}
+.step .label{font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.comms{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:stretch}
+.comms .card{height:100%}
+.comms ul{padding-left:19px;color:var(--muted);font-size:14px}
+.comms li{margin:0 0 10px}
+.highlight{background:var(--navy);color:white;border-radius:8px;padding:25px}
+.highlight h3{margin:0 0 12px;font-size:22px}
+.highlight p{color:#d7e0e8;font-size:14px}
+.highlight a{color:#fff}
+.links{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.source{padding:18px;background:var(--navy);border-radius:7px;color:white;text-decoration:none}
+.source b{display:block;font-size:16px}
+.source span{display:block;color:#d0dbe4;font-size:12px;margin-top:5px}
+.source:hover{background:var(--blue)}
+footer{background:#10283d;color:#d3dce5;padding:28px 22px}
+.footer-inner{max-width:var(--max);margin:auto;display:flex;justify-content:space-between;gap:18px;align-items:center}
+.footer-inner strong{color:white}
+.footer-inner small{font-size:11px}
 #top{position:fixed;right:20px;bottom:20px;border:0;background:var(--red);color:white;padding:12px 15px;border-radius:5px;display:none}
-@media(max-width:800px){nav{display:none;position:absolute;top:72px;left:0;right:0;background:white;padding:18px 22px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}nav.open{display:flex}#menu{display:block}.actions .btn{display:none}.grid,.protocol,.links{grid-template-columns:1fr 1fr}.comms{grid-template-columns:1fr}}
-@media(max-width:560px){.hero{min-height:500px}.hero-inner{padding:60px 22px}.hero p{font-size:15px}.section{padding:55px 0}.grid,.protocol,.links{grid-template-columns:1fr}.numbers{grid-template-columns:1fr 1fr}.number-card:nth-child(2){border-right:0}.number-card:nth-child(-n+2){border-bottom:1px solid var(--line)}.footer-inner{align-items:flex-start;flex-direction:column}}
-@media print{header,#top,.hero-buttons{display:none!important}.hero{min-height:auto}.hero:before{display:none}.hero{color:#111;background:white}.hero p,.eyebrow{color:#333}.section{padding:28px 0}.card,.step,.emergency{break-inside:avoid}}
+@media(max-width:800px){
+nav{display:none;position:absolute;top:104px;left:0;right:0;background:white;padding:18px 22px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}
+nav.open{display:flex}
+#menu{display:block}
+.actions .btn{display:none}
+.grid,.protocol,.links{grid-template-columns:1fr 1fr}
+.comms{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+.hero{min-height:500px}
+.hero-inner{padding:60px 22px}
+.hero p{font-size:15px}
+.section{padding:55px 0}
+.grid,.protocol,.links{grid-template-columns:1fr}
+.numbers{grid-template-columns:1fr 1fr}
+.number-card:nth-child(2){border-right:0}
+.number-card:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.footer-inner{align-items:flex-start;flex-direction:column}
+}
+@media print{
+header,#top,.hero-buttons{display:none!important}
+.hero{min-height:auto}
+.hero:before{display:none}
+.hero{color:#111;background:white}
+.hero p,.eyebrow{color:#333}
+.section{padding:28px 0}
+.card,.step,.emergency{break-inside:avoid}
+}
 </style>
 </head>
 <body>
+
 <div class="topline"></div>
-<header><div class="nav">
-<a class="brand" href="#accueil"><div class="brand-mark" aria-label="ESJM">ESJM</div><span><b>SANTIAGO &amp; LES SÉISMES</b><small>Information · Prévention · Sécurité</small></span></a>
-<nav id="nav"><a href="#santiago">Santiago</a><a href="#risque">Le risque</a><a href="#securite">Règles de sécurité</a><a href="#urgence">Urgences &amp; communication</a></nav>
-<div class="actions"><a class="btn red" href="#urgence">Numéros d’urgence</a><button class="btn light" id="fullscreen" type="button" title="Plein écran">⛶</button><button id="menu" type="button" aria-expanded="false">☰</button></div>
-</div></header>
+
+<header>
+<div class="credit-strip">Crédit : Éliam &amp; Émile</div>
+<div class="nav">
+<a class="brand" href="#accueil">
+<img class="brand-logo" src="logo-esjm.webp" alt="Logo ESJM">
+<span>
+<b>SANTIAGO &amp; LES SÉISMES</b>
+<small>Information · Prévention · Sécurité</small>
+</span>
+</a>
+
+<nav id="nav">
+<a href="#santiago">Santiago</a>
+<a href="#risque">Le risque</a>
+<a href="#securite">Règles de sécurité</a>
+<a href="#urgence">Urgences &amp; communication</a>
+</nav>
+
+<div class="actions">
+<a class="btn red" href="#urgence">Numéros d’urgence</a>
+<button class="btn light" id="fullscreen" type="button" title="Plein écran">⛶</button>
+<button id="menu" type="button" aria-expanded="false">☰</button>
+</div>
+</div>
+</header>
+
 <main>
-<section class="hero" id="accueil"><div class="hero-inner">
+<section class="hero" id="accueil">
+<div class="hero-inner">
 <div class="eyebrow">Dossier pédagogique · Chili · ESJM 2026</div>
 <h1>Santiago face au <span>risque sismique.</span></h1>
 <p>Santiago se trouve dans une région où les séismes sont une réalité. Comprendre pourquoi la capitale est exposée et connaître les bons réflexes permet de mieux se préparer et de protéger des vies.</p>
-<div class="hero-buttons"><a class="btn red" href="#securite">Voir les règles de sécurité ↓</a><a class="btn light" href="#urgence">Contacter les secours</a></div>
-</div></section>
+<div class="hero-buttons">
+<a class="btn red" href="#securite">Voir les règles de sécurité ↓</a>
+<a class="btn light" href="#urgence">Contacter les secours</a>
+</div>
+</div>
+</section>
 
-<section class="section white" id="santiago"><div class="wrap">
-<div class="section-head"><div class="kicker">01 · La capitale chilienne</div><h2>Découvrir Santiago</h2><p class="intro">Santiago est la capitale du Chili. Elle s’étend dans une vallée au pied de la Cordillère des Andes, dans une région marquée par une forte activité tectonique.</p></div>
+<section class="section white" id="santiago">
+<div class="wrap">
+<div class="section-head">
+<div class="kicker">01 · La capitale chilienne</div>
+<h2>Découvrir Santiago</h2>
+<p class="intro">Santiago est la capitale du Chili. Elle s’étend dans une vallée au pied de la Cordillère des Andes, dans une région marquée par une forte activité tectonique.</p>
+</div>
 <div class="grid">
-<article class="card"><div class="icon">🏙️</div><h3>Une grande métropole</h3><p>La concentration d’habitants, d’écoles, de transports et de bâtiments rend la préparation collective essentielle.</p></article>
-<article class="card"><div class="icon">⛰️</div><h3>Au pied des Andes</h3><p>La ville se situe dans une région sismiquement active, proche de structures tectoniques et de la zone de contact entre les plaques.</p></article>
-<article class="card"><div class="icon">🌎</div><h3>Des sols différents</h3><p>Le bassin de Santiago contient des dépôts dont la nature et l’épaisseur peuvent modifier les vibrations ressenties selon les quartiers.</p></article>
+<article class="card">
+<div class="icon">🏙️</div>
+<h3>Une grande métropole</h3>
+<p>La concentration d’habitants, d’écoles, de transports et de bâtiments rend la préparation collective essentielle.</p>
+</article>
+<article class="card">
+<div class="icon">⛰️</div>
+<h3>Au pied des Andes</h3>
+<p>La ville se situe dans une région sismiquement active, proche de structures tectoniques et de la zone de contact entre les plaques.</p>
+</article>
+<article class="card">
+<div class="icon">🌎</div>
+<h3>Des sols différents</h3>
+<p>Le bassin de Santiago contient des dépôts dont la nature et l’épaisseur peuvent modifier les vibrations ressenties selon les quartiers.</p>
+</article>
 </div>
 <div class="fact"><strong>À retenir :</strong> aucun scientifique ne peut prédire précisément la date, l’heure et le lieu du prochain grand séisme. La prévention et la préparation sont donc indispensables.</div>
-</div></section>
+</div>
+</section>
 
-<section class="section" id="risque"><div class="wrap">
-<div class="section-head"><div class="kicker">02 · Pourquoi des séismes ?</div><h2>Le Chili, à la rencontre de deux plaques</h2><p class="intro">La plaque océanique de Nazca plonge sous la plaque sud-américaine : ce phénomène s’appelle la <strong>subduction</strong>. Le contact entre les plaques peut se bloquer, accumuler des contraintes puis glisser brusquement. Cette libération d’énergie provoque un séisme.</p></div>
+<section class="section" id="risque">
+<div class="wrap">
+<div class="section-head">
+<div class="kicker">02 · Pourquoi des séismes ?</div>
+<h2>Le Chili, à la rencontre de deux plaques</h2>
+<p class="intro">La plaque océanique de Nazca plonge sous la plaque sud-américaine : ce phénomène s’appelle la <strong>subduction</strong>. Le contact entre les plaques peut se bloquer, accumuler des contraintes puis glisser brusquement. Cette libération d’énergie provoque un séisme.</p>
+</div>
 <div class="grid">
-<article class="card"><div class="icon">1️⃣</div><h3>Les plaques convergent</h3><p>La plaque de Nazca se déplace vers l’est et s’enfonce sous la plaque sud-américaine.</p></article>
-<article class="card"><div class="icon">2️⃣</div><h3>La tension s’accumule</h3><p>Le frottement peut bloquer une partie du contact entre les plaques pendant une longue période.</p></article>
-<article class="card"><div class="icon">3️⃣</div><h3>Le sol tremble</h3><p>Quand les roches rompent ou glissent, l’énergie se propage sous forme d’ondes sismiques.</p></article>
+<article class="card">
+<div class="icon">1️⃣</div>
+<h3>Les plaques convergent</h3>
+<p>La plaque de Nazca se déplace vers l’est et s’enfonce sous la plaque sud-américaine.</p>
+</article>
+<article class="card">
+<div class="icon">2️⃣</div>
+<h3>La tension s’accumule</h3>
+<p>Le frottement peut bloquer une partie du contact entre les plaques pendant une longue période.</p>
+</article>
+<article class="card">
+<div class="icon">3️⃣</div>
+<h3>Le sol tremble</h3>
+<p>Quand les roches rompent ou glissent, l’énergie se propage sous forme d’ondes sismiques.</p>
+</article>
 </div>
 <div class="fact"><strong>Un risque local :</strong> la faille de San Ramón, étudiée par les scientifiques, se trouve au pied des Andes à l’est de l’agglomération de Santiago. Les effets d’un séisme dépendent aussi de sa profondeur, de sa distance et des caractéristiques du sol.</div>
-</div></section>
+</div>
+</section>
 
-<section class="section white" id="securite"><div class="wrap">
-<div class="section-head"><div class="kicker">03 · Les gestes qui sauvent</div><h2>Que faire avant, pendant et après un séisme ?</h2><p class="intro">Ces consignes sont des repères généraux. Suis toujours les instructions des autorités locales et du personnel responsable du lieu où tu te trouves.</p></div>
+<section class="section white" id="securite">
+<div class="wrap">
+<div class="section-head">
+<div class="kicker">03 · Les gestes qui sauvent</div>
+<h2>Que faire avant, pendant et après un séisme ?</h2>
+<p class="intro">Ces consignes sont des repères généraux. Suis toujours les instructions des autorités locales et du personnel responsable du lieu où tu te trouves.</p>
+</div>
 <div class="protocol">
-<article class="step"><div class="label">Avant la secousse</div><h3>Se préparer</h3><ul>
+<article class="step">
+<div class="label">Avant la secousse</div>
+<h3>Se préparer</h3>
+<ul>
 <li>Repère les sorties, les escaliers et les zones où te protéger, loin des fenêtres.</li>
 <li>Fixe les meubles hauts et place les objets lourds en bas.</li>
 <li>Prépare un sac d’urgence : eau, nourriture, lampe, piles, trousse de premiers soins, médicaments et batterie externe.</li>
 <li>Décide avec ta famille d’un point de rencontre et d’un contact hors du quartier.</li>
 <li>Apprends à couper le gaz, l’eau et l’électricité si cela peut être fait sans danger.</li>
-</ul></article>
-<article class="step"><div class="label">Pendant la secousse</div><h3>Se protéger</h3><ul>
+</ul>
+</article>
+
+<article class="step">
+<div class="label">Pendant la secousse</div>
+<h3>Se protéger</h3>
+<ul>
 <li><strong>Dans un bâtiment résistant :</strong> baisse-toi, protège ta tête et ton cou, abrite-toi sous un meuble solide si possible et tiens-toi à celui-ci.</li>
 <li>Éloigne-toi des fenêtres, vitrages et objets qui pourraient tomber.</li>
 <li>N’utilise jamais l’ascenseur et ne cours pas vers les escaliers pendant les secousses.</li>
 <li><strong>Dans la rue :</strong> éloigne-toi des façades, poteaux, arbres et fils électriques.</li>
 <li>En voiture, arrête-toi prudemment dans un endroit dégagé, loin des ponts et lignes électriques.</li>
-</ul></article>
-<article class="step"><div class="label">Après la secousse</div><h3>Rester prudent</h3><ul>
+</ul>
+</article>
+
+<article class="step">
+<div class="label">Après la secousse</div>
+<h3>Rester prudent</h3>
+<ul>
 <li>Attends-toi à des répliques et protège-toi à nouveau si le sol tremble.</li>
 <li>Vérifie si des personnes sont blessées et appelle les secours si nécessaire.</li>
 <li>Évacue par les escaliers si le bâtiment doit être quitté. N’utilise pas l’ascenseur.</li>
 <li>N’entre pas dans un bâtiment endommagé avant qu’il soit déclaré sûr.</li>
 <li>En cas d’odeur de gaz, n’allume rien et ne touche aucun interrupteur : éloigne-toi.</li>
 <li>Si tu es sur la côte et qu’un séisme t’empêche de tenir debout, évacue immédiatement vers les hauteurs ou une zone sûre.</li>
-</ul></article>
+</ul>
+</article>
 </div>
-</div></section>
+</div>
+</section>
 
-<section class="section" id="urgence"><div class="wrap">
-<div class="section-head"><div class="kicker">04 · À garder à portée de main</div><h2>Urgences : qui contacter au Chili ?</h2><p class="intro">En cas de danger immédiat, appelle le service correspondant. Donne ton nom, l’adresse ou le lieu exact, la nature de l’urgence et le nombre de personnes concernées.</p></div>
+<section class="section" id="urgence">
+<div class="wrap">
+<div class="section-head">
+<div class="kicker">04 · À garder à portée de main</div>
+<h2>Urgences : qui contacter au Chili ?</h2>
+<p class="intro">En cas de danger immédiat, appelle le service correspondant. Donne ton nom, l’adresse ou le lieu exact, la nature de l’urgence et le nombre de personnes concernées.</p>
+</div>
+
 <div class="emergency">
-<div class="emergency-head"><strong>⚠️ Numéros d’urgence nationaux</strong><p>Ces numéros sont à utiliser uniquement pour une urgence réelle.</p></div>
+<div class="emergency-head">
+<strong>⚠️ Numéros d’urgence nationaux</strong>
+<p>Ces numéros sont à utiliser uniquement pour une urgence réelle.</p>
+</div>
 <div class="numbers">
 <div class="number-card"><b>131</b><span>Ambulance · SAMU</span><small>Urgence médicale</small></div>
 <div class="number-card"><b>132</b><span>Pompiers · Bomberos</span><small>Incendie, secours</small></div>
@@ -112,42 +286,109 @@ footer{background:#10283d;color:#d3dce5;padding:28px 22px}.footer-inner{max-widt
 <div class="note">Enregistre ces numéros dans ton téléphone et garde-les aussi sur papier. Les numéros ci-dessus sont les contacts d’urgence nationaux du Chili.</div>
 </div>
 
-<div class="section-head" style="margin:38px 0 18px"><div class="kicker">Communication en situation de crise</div><h2 style="font-size:30px">Comment recevoir et transmettre les informations ?</h2></div>
+<div class="section-head" style="margin:38px 0 18px">
+<div class="kicker">Communication en situation de crise</div>
+<h2 style="font-size:30px">Comment recevoir et transmettre les informations ?</h2>
+</div>
+
 <div class="comms">
-<article class="card"><div class="icon">📡</div><h3>Suivre les informations officielles</h3><ul>
+<article class="card">
+<div class="icon">📡</div>
+<h3>Suivre les informations officielles</h3>
+<ul>
 <li><strong>SENAPRED :</strong> consulte les consignes de prévention, les alertes et les instructions des autorités.</li>
 <li><strong>SAE :</strong> le système d’alerte d’urgence peut envoyer des messages directement sur les téléphones cellulaires compatibles dans les zones concernées.</li>
 <li><strong>Radio :</strong> garde une radio à piles ou à manivelle pour recevoir des informations si l’électricité ou Internet ne fonctionne plus.</li>
 <li>Évite les rumeurs : vérifie les informations auprès des autorités et ne relaie pas de messages non confirmés.</li>
-</ul><a class="btn red" href="https://www.senapred.gov.cl/" target="_blank" rel="noopener">Site officiel SENAPRED ↗</a></article>
-<div class="highlight"><h3>Si les réseaux sont saturés</h3><p>Les appels peuvent être difficiles à passer après un séisme. Pour informer tes proches :</p><ul>
+</ul>
+<a class="btn red" href="https://www.senapred.gov.cl/" target="_blank" rel="noopener">Site officiel SENAPRED ↗</a>
+</article>
+
+<div class="highlight">
+<h3>Si les réseaux sont saturés</h3>
+<p>Les appels peuvent être difficiles à passer après un séisme. Pour informer tes proches :</p>
+<ul>
 <li>Privilégie un SMS ou un message bref plutôt que plusieurs appels.</li>
 <li>Envoie une seule information claire : « Je suis en sécurité, je suis à [lieu]. »</li>
 <li>Utilise le contact familial et le point de rencontre décidés à l’avance.</li>
 <li>Économise la batterie et active le mode économie d’énergie.</li>
-</ul><p><strong>Important :</strong> les SMS servent à communiquer avec tes proches. Pour une urgence, utilise le numéro officiel du service concerné si le réseau le permet.</p></div>
+</ul>
+<p><strong>Important :</strong> les SMS servent à communiquer avec tes proches. Pour une urgence, utilise le numéro officiel du service concerné si le réseau le permet.</p>
 </div>
-<div class="fact"><strong>Sur la côte :</strong> un fort séisme ressenti qui empêche de tenir debout peut annoncer un tsunami. N’attends pas un message pour évacuer : rejoins immédiatement les hauteurs ou une zone de sécurité et suis les indications locales.</div>
-</div></section>
+</div>
 
-<section class="section white" id="sources"><div class="wrap">
-<div class="section-head"><div class="kicker">05 · Pour aller plus loin</div><h2>Sources officielles</h2><p class="intro">Pour les consignes actualisées, les alertes et les informations scientifiques, consulte directement ces organismes.</p></div>
+<div class="fact"><strong>Sur la côte :</strong> un fort séisme ressenti qui empêche de tenir debout peut annoncer un tsunami. N’attends pas un message pour évacuer : rejoins immédiatement les hauteurs ou une zone de sécurité et suis les indications locales.</div>
+</div>
+</section>
+
+<section class="section white" id="sources">
+<div class="wrap">
+<div class="section-head">
+<div class="kicker">05 · Pour aller plus loin</div>
+<h2>Sources officielles</h2>
+<p class="intro">Pour les consignes actualisées, les alertes et les informations scientifiques, consulte directement ces organismes.</p>
+</div>
 <div class="links">
-<a class="source" href="https://www.senapred.gov.cl/" target="_blank" rel="noopener"><b>SENAPRED</b><span>Prévention, alertes et conduite à tenir au Chili ↗</span></a>
-<a class="source" href="https://www.csn.uchile.cl/" target="_blank" rel="noopener"><b>Centro Sismológico Nacional</b><span>Informations et suivi de l’activité sismique ↗</span></a>
-<a class="source" href="https://www.consulado.gob.cl/emergencias-en-chile" target="_blank" rel="noopener"><b>Consulado.gob.cl</b><span>Répertoire des numéros d’urgence au Chili ↗</span></a>
+<a class="source" href="https://www.senapred.gov.cl/" target="_blank" rel="noopener">
+<b>SENAPRED</b><span>Prévention, alertes et conduite à tenir au Chili ↗</span>
+</a>
+<a class="source" href="https://www.csn.uchile.cl/" target="_blank" rel="noopener">
+<b>Centro Sismológico Nacional</b><span>Informations et suivi de l’activité sismique ↗</span>
+</a>
+<a class="source" href="https://www.consulado.gob.cl/emergencias-en-chile" target="_blank" rel="noopener">
+<b>Consulado.gob.cl</b><span>Répertoire des numéros d’urgence au Chili ↗</span>
+</a>
 </div>
 <p style="font-size:11px;color:var(--muted);margin-top:18px">Ce site est un projet éducatif. Il ne remplace pas les alertes officielles, les services d’urgence ni les plans d’évacuation locaux.</p>
-</div></section>
+</div>
+</section>
 </main>
-<footer><div class="footer-inner"><div><strong>SANTIAGO &amp; LES SÉISMES</strong><br><small>Site éducatif créé par Éliam &amp; Émile · ESJM 2026</small></div><small>Information · Prévention · Sécurité</small></div></footer>
+
+<footer>
+<div class="footer-inner">
+<div>
+<strong>SANTIAGO &amp; LES SÉISMES</strong><br>
+<small>Site éducatif créé par Éliam &amp; Émile · ESJM 2026</small>
+</div>
+<small>Information · Prévention · Sécurité</small>
+</div>
+</footer>
+
 <button id="top" type="button" aria-label="Retour en haut">↑</button>
+
 <script>
 const menu=document.getElementById('menu'),nav=document.getElementById('nav');
-menu.addEventListener('click',()=>{const opened=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(opened));menu.textContent=opened?'✕':'☰'});
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));
-document.getElementById('fullscreen').addEventListener('click',async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch(e){alert('Le plein écran n’est pas disponible dans ce navigateur.')}});
-const topBtn=document.getElementById('top');window.addEventListener('scroll',()=>{topBtn.style.display=scrollY>450?'block':'none'},{passive:true});topBtn.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+
+menu.addEventListener('click',()=>{
+  const opened=nav.classList.toggle('open');
+  menu.setAttribute('aria-expanded',String(opened));
+  menu.textContent=opened?'✕':'☰';
+});
+
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+  nav.classList.remove('open');
+  menu.setAttribute('aria-expanded','false');
+  menu.textContent='☰';
+}));
+
+document.getElementById('fullscreen').addEventListener('click',async()=>{
+  try{
+    if(!document.fullscreenElement)await document.documentElement.requestFullscreen();
+    else await document.exitFullscreen();
+  }catch(e){
+    alert('Le plein écran n’est pas disponible dans ce navigateur.');
+  }
+});
+
+const topBtn=document.getElementById('top');
+
+window.addEventListener('scroll',()=>{
+  topBtn.style.display=scrollY>450?'block':'none';
+},{passive:true});
+
+topBtn.addEventListener('click',()=>{
+  scrollTo({top:0,behavior:'smooth'});
+});
 </script>
 </body>
 </html>
