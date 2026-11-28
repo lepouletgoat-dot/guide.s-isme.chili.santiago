@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="fr">
 <head>
@@ -18,7 +19,7 @@ header{position:sticky;top:0;z-index:10;background:#fffffff5;border-bottom:1px s
 .credit-strip{background:var(--navy);color:#fff;text-align:right;padding:5px max(22px,calc((100% - var(--max))/2 + 22px));font-size:11px;font-weight:700;letter-spacing:.04em}
 .nav{max-width:var(--max);margin:auto;padding:10px 22px;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand-logo{width:54px;height:54px;object-fit:contain;display:block}
+.brand-logo{width:98px;height:54px;object-fit:contain;display:block;flex:0 0 auto}
 .brand b{display:block;color:var(--navy);font-size:13px;letter-spacing:.04em}
 .brand small{display:block;color:var(--muted);font-size:10px}
 nav{display:flex;gap:22px;align-items:center}
@@ -105,6 +106,7 @@ nav.open{display:flex}
 .number-card:nth-child(2){border-right:0}
 .number-card:nth-child(-n+2){border-bottom:1px solid var(--line)}
 .footer-inner{align-items:flex-start;flex-direction:column}
+.brand-logo{width:76px;height:44px}
 }
 @media print{
 header,#top,.hero-buttons{display:none!important}
@@ -118,27 +120,20 @@ header,#top,.hero-buttons{display:none!important}
 </style>
 </head>
 <body>
-
 <div class="topline"></div>
-
 <header>
 <div class="credit-strip">Crédit : Éliam &amp; Émile</div>
 <div class="nav">
 <a class="brand" href="#accueil">
-<img class="brand-logo" src="logo-esjm.webp" alt="Logo ESJM">
-<span>
-<b>SANTIAGO &amp; LES SÉISMES</b>
-<small>Information · Prévention · Sécurité</small>
-</span>
+<img class="brand-logo" src="logo-esjm.png" alt="Logo ESJM">
+<span><b>SANTIAGO &amp; LES SÉISMES</b><small>Information · Prévention · Sécurité</small></span>
 </a>
-
 <nav id="nav">
 <a href="#santiago">Santiago</a>
 <a href="#risque">Le risque</a>
 <a href="#securite">Règles de sécurité</a>
 <a href="#urgence">Urgences &amp; communication</a>
 </nav>
-
 <div class="actions">
 <a class="btn red" href="#urgence">Numéros d’urgence</a>
 <button class="btn light" id="fullscreen" type="button" title="Plein écran">⛶</button>
@@ -168,21 +163,9 @@ header,#top,.hero-buttons{display:none!important}
 <p class="intro">Santiago est la capitale du Chili. Elle s’étend dans une vallée au pied de la Cordillère des Andes, dans une région marquée par une forte activité tectonique.</p>
 </div>
 <div class="grid">
-<article class="card">
-<div class="icon">🏙️</div>
-<h3>Une grande métropole</h3>
-<p>La concentration d’habitants, d’écoles, de transports et de bâtiments rend la préparation collective essentielle.</p>
-</article>
-<article class="card">
-<div class="icon">⛰️</div>
-<h3>Au pied des Andes</h3>
-<p>La ville se situe dans une région sismiquement active, proche de structures tectoniques et de la zone de contact entre les plaques.</p>
-</article>
-<article class="card">
-<div class="icon">🌎</div>
-<h3>Des sols différents</h3>
-<p>Le bassin de Santiago contient des dépôts dont la nature et l’épaisseur peuvent modifier les vibrations ressenties selon les quartiers.</p>
-</article>
+<article class="card"><div class="icon">🏙️</div><h3>Une grande métropole</h3><p>La concentration d’habitants, d’écoles, de transports et de bâtiments rend la préparation collective essentielle.</p></article>
+<article class="card"><div class="icon">⛰️</div><h3>Au pied des Andes</h3><p>La ville se situe dans une région sismiquement active, proche de structures tectoniques et de la zone de contact entre les plaques.</p></article>
+<article class="card"><div class="icon">🌎</div><h3>Des sols différents</h3><p>Le bassin de Santiago contient des dépôts dont la nature et l’épaisseur peuvent modifier les vibrations ressenties selon les quartiers.</p></article>
 </div>
 <div class="fact"><strong>À retenir :</strong> aucun scientifique ne peut prédire précisément la date, l’heure et le lieu du prochain grand séisme. La prévention et la préparation sont donc indispensables.</div>
 </div>
@@ -196,21 +179,9 @@ header,#top,.hero-buttons{display:none!important}
 <p class="intro">La plaque océanique de Nazca plonge sous la plaque sud-américaine : ce phénomène s’appelle la <strong>subduction</strong>. Le contact entre les plaques peut se bloquer, accumuler des contraintes puis glisser brusquement. Cette libération d’énergie provoque un séisme.</p>
 </div>
 <div class="grid">
-<article class="card">
-<div class="icon">1️⃣</div>
-<h3>Les plaques convergent</h3>
-<p>La plaque de Nazca se déplace vers l’est et s’enfonce sous la plaque sud-américaine.</p>
-</article>
-<article class="card">
-<div class="icon">2️⃣</div>
-<h3>La tension s’accumule</h3>
-<p>Le frottement peut bloquer une partie du contact entre les plaques pendant une longue période.</p>
-</article>
-<article class="card">
-<div class="icon">3️⃣</div>
-<h3>Le sol tremble</h3>
-<p>Quand les roches rompent ou glissent, l’énergie se propage sous forme d’ondes sismiques.</p>
-</article>
+<article class="card"><div class="icon">1️⃣</div><h3>Les plaques convergent</h3><p>La plaque de Nazca se déplace vers l’est et s’enfonce sous la plaque sud-américaine.</p></article>
+<article class="card"><div class="icon">2️⃣</div><h3>La tension s’accumule</h3><p>Le frottement peut bloquer une partie du contact entre les plaques pendant une longue période.</p></article>
+<article class="card"><div class="icon">3️⃣</div><h3>Le sol tremble</h3><p>Quand les roches rompent ou glissent, l’énergie se propage sous forme d’ondes sismiques.</p></article>
 </div>
 <div class="fact"><strong>Un risque local :</strong> la faille de San Ramón, étudiée par les scientifiques, se trouve au pied des Andes à l’est de l’agglomération de Santiago. Les effets d’un séisme dépendent aussi de sa profondeur, de sa distance et des caractéristiques du sol.</div>
 </div>
@@ -235,7 +206,6 @@ header,#top,.hero-buttons{display:none!important}
 <li>Apprends à couper le gaz, l’eau et l’électricité si cela peut être fait sans danger.</li>
 </ul>
 </article>
-
 <article class="step">
 <div class="label">Pendant la secousse</div>
 <h3>Se protéger</h3>
@@ -247,7 +217,6 @@ header,#top,.hero-buttons{display:none!important}
 <li>En voiture, arrête-toi prudemment dans un endroit dégagé, loin des ponts et lignes électriques.</li>
 </ul>
 </article>
-
 <article class="step">
 <div class="label">Après la secousse</div>
 <h3>Rester prudent</h3>
@@ -271,7 +240,6 @@ header,#top,.hero-buttons{display:none!important}
 <h2>Urgences : qui contacter au Chili ?</h2>
 <p class="intro">En cas de danger immédiat, appelle le service correspondant. Donne ton nom, l’adresse ou le lieu exact, la nature de l’urgence et le nombre de personnes concernées.</p>
 </div>
-
 <div class="emergency">
 <div class="emergency-head">
 <strong>⚠️ Numéros d’urgence nationaux</strong>
@@ -290,7 +258,6 @@ header,#top,.hero-buttons{display:none!important}
 <div class="kicker">Communication en situation de crise</div>
 <h2 style="font-size:30px">Comment recevoir et transmettre les informations ?</h2>
 </div>
-
 <div class="comms">
 <article class="card">
 <div class="icon">📡</div>
@@ -303,7 +270,6 @@ header,#top,.hero-buttons{display:none!important}
 </ul>
 <a class="btn red" href="https://www.senapred.gov.cl/" target="_blank" rel="noopener">Site officiel SENAPRED ↗</a>
 </article>
-
 <div class="highlight">
 <h3>Si les réseaux sont saturés</h3>
 <p>Les appels peuvent être difficiles à passer après un séisme. Pour informer tes proches :</p>
@@ -316,7 +282,6 @@ header,#top,.hero-buttons{display:none!important}
 <p><strong>Important :</strong> les SMS servent à communiquer avec tes proches. Pour une urgence, utilise le numéro officiel du service concerné si le réseau le permet.</p>
 </div>
 </div>
-
 <div class="fact"><strong>Sur la côte :</strong> un fort séisme ressenti qui empêche de tenir debout peut annoncer un tsunami. N’attends pas un message pour évacuer : rejoins immédiatement les hauteurs ou une zone de sécurité et suis les indications locales.</div>
 </div>
 </section>
@@ -329,15 +294,9 @@ header,#top,.hero-buttons{display:none!important}
 <p class="intro">Pour les consignes actualisées, les alertes et les informations scientifiques, consulte directement ces organismes.</p>
 </div>
 <div class="links">
-<a class="source" href="https://www.senapred.gov.cl/" target="_blank" rel="noopener">
-<b>SENAPRED</b><span>Prévention, alertes et conduite à tenir au Chili ↗</span>
-</a>
-<a class="source" href="https://www.csn.uchile.cl/" target="_blank" rel="noopener">
-<b>Centro Sismológico Nacional</b><span>Informations et suivi de l’activité sismique ↗</span>
-</a>
-<a class="source" href="https://www.consulado.gob.cl/emergencias-en-chile" target="_blank" rel="noopener">
-<b>Consulado.gob.cl</b><span>Répertoire des numéros d’urgence au Chili ↗</span>
-</a>
+<a class="source" href="https://www.senapred.gov.cl/" target="_blank" rel="noopener"><b>SENAPRED</b><span>Prévention, alertes et conduite à tenir au Chili ↗</span></a>
+<a class="source" href="https://www.csn.uchile.cl/" target="_blank" rel="noopener"><b>Centro Sismológico Nacional</b><span>Informations et suivi de l’activité sismique ↗</span></a>
+<a class="source" href="https://www.consulado.gob.cl/emergencias-en-chile" target="_blank" rel="noopener"><b>Consulado.gob.cl</b><span>Répertoire des numéros d’urgence au Chili ↗</span></a>
 </div>
 <p style="font-size:11px;color:var(--muted);margin-top:18px">Ce site est un projet éducatif. Il ne remplace pas les alertes officielles, les services d’urgence ni les plans d’évacuation locaux.</p>
 </div>
@@ -346,49 +305,37 @@ header,#top,.hero-buttons{display:none!important}
 
 <footer>
 <div class="footer-inner">
-<div>
-<strong>SANTIAGO &amp; LES SÉISMES</strong><br>
-<small>Site éducatif créé par Éliam &amp; Émile · ESJM 2026</small>
-</div>
+<div><strong>SANTIAGO &amp; LES SÉISMES</strong><br><small>Site éducatif créé par Éliam &amp; Émile · ESJM 2026</small></div>
 <small>Information · Prévention · Sécurité</small>
 </div>
 </footer>
-
 <button id="top" type="button" aria-label="Retour en haut">↑</button>
 
 <script>
 const menu=document.getElementById('menu'),nav=document.getElementById('nav');
-
 menu.addEventListener('click',()=>{
-  const opened=nav.classList.toggle('open');
-  menu.setAttribute('aria-expanded',String(opened));
-  menu.textContent=opened?'✕':'☰';
+const opened=nav.classList.toggle('open');
+menu.setAttribute('aria-expanded',String(opened));
+menu.textContent=opened?'✕':'☰';
 });
-
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
-  nav.classList.remove('open');
-  menu.setAttribute('aria-expanded','false');
-  menu.textContent='☰';
+nav.classList.remove('open');
+menu.setAttribute('aria-expanded','false');
+menu.textContent='☰';
 }));
-
 document.getElementById('fullscreen').addEventListener('click',async()=>{
-  try{
-    if(!document.fullscreenElement)await document.documentElement.requestFullscreen();
-    else await document.exitFullscreen();
-  }catch(e){
-    alert('Le plein écran n’est pas disponible dans ce navigateur.');
-  }
+try{
+if(!document.fullscreenElement)await document.documentElement.requestFullscreen();
+else await document.exitFullscreen();
+}catch(e){
+alert('Le plein écran n’est pas disponible dans ce navigateur.');
+}
 });
-
 const topBtn=document.getElementById('top');
-
 window.addEventListener('scroll',()=>{
-  topBtn.style.display=scrollY>450?'block':'none';
+topBtn.style.display=scrollY>450?'block':'none';
 },{passive:true});
-
-topBtn.addEventListener('click',()=>{
-  scrollTo({top:0,behavior:'smooth'});
-});
+topBtn.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
 </script>
 </body>
 </html>
