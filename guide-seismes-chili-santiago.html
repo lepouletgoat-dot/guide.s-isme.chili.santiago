@@ -92,7 +92,7 @@
                         <i class="fa-solid fa-house-crack text-lg"></i>
                     </div>
                     <div>
-                        <span class="font-extrabold text-lg text-chile-navy tracking-tight block leading-none">SISMO<span class="text-chile-red">CHILE</span></span>
+                        <span class="font-extrabold text-lg text-chile-navy tracking-tight block leading-none">SÉISMES <span class="text-chile-red">CHILI</span></span>
                         <span class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Prévention & Culture Sismique</span>
                     </div>
                 </a>
@@ -485,7 +485,7 @@
                         <div class="w-9 h-9 rounded-lg bg-chile-red flex items-center justify-center text-white">
                             <i class="fa-solid fa-house-crack"></i>
                         </div>
-                        <span class="font-extrabold text-xl text-white tracking-tight">SISMO<span class="text-chile-red">CHILE</span></span>
+                        <span class="font-extrabold text-xl text-white tracking-tight">SÉISMES <span class="text-chile-red">CHILI</span></span>
                     </div>
                     <p class="text-sm text-slate-400 leading-relaxed">
                         Portail d'information et de sensibilisation aux risques sismiques au Chili et dans la Région Métropolitaine de Santiago. Conçu pour promouvoir une culture de prévention efficace auprès des résidents, étudiants et voyageurs.
@@ -524,14 +524,61 @@
             </div>
 
             <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-4">
-                <p>&copy; 2026 Portail Éducatif Sécurité Sismique Chili & Santiago. Contenu à vocation pédagogique.</p>
+                <div class="text-center sm:text-left">
+                    <p>&copy; 2026 Portail Éducatif Sécurité Sismique Chili & Santiago. Contenu à vocation pédagogique.</p>
+                    <p class="mt-2 text-slate-400">Conception et réalisation : <span class="font-bold text-white">Éliam &amp; Émile</span>.</p>
+                </div>
                 <p>En cas de séisme réel, suivez toujours les instructions officielles des autorités chiliennes.</p>
             </div>
         </div>
     </footer>
 
+    <!-- Bouton pour passer le site en plein écran -->
+    <button
+        id="fullscreen-btn"
+        type="button"
+        class="fixed bottom-5 right-5 z-[100] inline-flex items-center gap-2 rounded-full bg-chile-navy px-4 py-3 text-sm font-semibold text-white shadow-xl transition hover:bg-chile-red focus:outline-none focus:ring-4 focus:ring-red-200"
+        aria-label="Passer en plein écran"
+        aria-pressed="false"
+        title="Activer ou quitter le plein écran"
+    >
+        <i id="fullscreen-icon" class="fa-solid fa-expand" aria-hidden="true"></i>
+        <span id="fullscreen-label">Plein écran</span>
+    </button>
+
     <!-- LOGIQUE JAVASCRIPT COMPLÈTE -->
     <script>
+        // ==========================================
+        // 0. MODE PLEIN ÉCRAN
+        // ==========================================
+        const fullscreenBtn = document.getElementById('fullscreen-btn');
+        const fullscreenIcon = document.getElementById('fullscreen-icon');
+        const fullscreenLabel = document.getElementById('fullscreen-label');
+
+        function updateFullscreenButton() {
+            const isFullscreen = Boolean(document.fullscreenElement);
+            fullscreenBtn.setAttribute('aria-pressed', String(isFullscreen));
+            fullscreenBtn.setAttribute('aria-label', isFullscreen ? 'Quitter le plein écran' : 'Passer en plein écran');
+            fullscreenIcon.className = isFullscreen ? 'fa-solid fa-compress' : 'fa-solid fa-expand';
+            fullscreenLabel.textContent = isFullscreen ? 'Quitter le plein écran' : 'Plein écran';
+        }
+
+        fullscreenBtn.addEventListener('click', async () => {
+            try {
+                if (!document.fullscreenElement) {
+                    await document.documentElement.requestFullscreen();
+                } else {
+                    await document.exitFullscreen();
+                }
+            } catch (error) {
+                fullscreenLabel.textContent = 'Plein écran indisponible';
+                window.setTimeout(updateFullscreenButton, 2200);
+            }
+        });
+
+        document.addEventListener('fullscreenchange', updateFullscreenButton);
+        updateFullscreenButton();
+
         // ==========================================
         // 1. GESTION DU MENU MOBILE
         // ==========================================
