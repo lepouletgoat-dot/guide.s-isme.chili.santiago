@@ -66,8 +66,71 @@
             background: #0b192c;
         }
     </style>
+
+    <style id="professional-redesign">
+      :root{--ink:#101d32;--ink2:#1d3555;--red:#c62828;--red2:#a91f24;--paper:#f4f6f9;--line:#e1e7ef;--muted:#627087;--shadow:0 18px 55px rgba(16,29,50,.09)}
+      html{scroll-padding-top:112px;scroll-behavior:smooth}
+      body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:#243247;letter-spacing:-.012em}
+      body:before{content:"";position:fixed;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--red),#ed7a53);transform:scaleX(var(--scroll-progress,0));transform-origin:left;z-index:200;pointer-events:none}
+      ::selection{background:#c62828;color:white}
+      header.sticky{box-shadow:0 8px 28px rgba(12,28,49,.08);border-color:#e8edf3;background:rgba(255,255,255,.96)}
+      header .bg-chile-navy.text-white.text-xs{letter-spacing:.13em;text-transform:uppercase;font-size:10px;padding-top:9px;padding-bottom:9px;background:#101d32}
+      header .h-16{height:82px}
+      header nav a{position:relative;transition:color .2s ease}
+      header nav a:not(.bg-chile-red):after{content:"";position:absolute;left:0;right:100%;bottom:-9px;height:2px;background:var(--red);transition:right .2s ease}
+      header nav a:not(.bg-chile-red):hover:after{right:0}
+      header img[alt="Logo ESJM"]{filter:contrast(1.12);}
+      .hero-overlay{background:linear-gradient(90deg,rgba(8,20,37,.94) 0%,rgba(8,20,37,.78) 48%,rgba(8,20,37,.30) 100%)}
+      section.relative.min-h-\[600px\]{min-height:690px!important}
+      section.relative.min-h-\[600px\] h1{letter-spacing:-.045em;line-height:1.04;text-wrap:balance}
+      section.relative.min-h-\[600px\] p{max-width:720px}
+      section.relative.min-h-\[600px\] .grid.grid-cols-3>div{padding:15px 16px;border-left:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.045);backdrop-filter:blur(8px)}
+      section.relative.min-h-\[600px\] .grid.grid-cols-3>div:first-child{border-left:0}
+      section[id]{position:relative}
+      section[id]>.max-w-7xl{max-width:1180px}
+      section.py-20{padding-top:94px;padding-bottom:94px}
+      section h2{letter-spacing:-.04em;line-height:1.12;text-wrap:balance}
+      section h3{letter-spacing:-.025em}
+      #risque-sismique .bg-slate-50.p-6{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 28px rgba(20,38,63,.045);transition:transform .25s ease,box-shadow .25s ease}
+      #risque-sismique .bg-slate-50.p-6:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+      #risque-sismique img{filter:saturate(.88);transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .4s}
+      #risque-sismique .group:hover img{filter:saturate(1.08)}
+      #risque-sismique .mt-2.rounded-2xl{border-left:4px solid #315c8c;background:#edf4fb;border-radius:14px}
+      #consignes{background:#edf1f6}
+      .phase-tab{border-radius:999px!important;padding-left:23px!important;padding-right:23px!important;box-shadow:none!important}
+      .phase-tab:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid rgba(198,40,40,.35);outline-offset:3px}
+      #phase-content{border-radius:22px!important;box-shadow:var(--shadow)!important;border:1px solid var(--line)!important}
+      #kit-urgence .bg-chile-navy{border-radius:22px!important;box-shadow:var(--shadow)}
+      #kit-items-grid>label,#kit-items-grid>div{border-radius:13px}
+      #quiz-section{background:#edf1f6}
+      #quiz-section .max-w-4xl{max-width:850px}
+      #quiz-section .bg-white.rounded-3xl{border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 22px 65px rgba(16,29,50,.11)}
+      #quiz-header{background:linear-gradient(115deg,#101d32,#24466d)!important}
+      #options-container button{border:1px solid var(--line);border-radius:14px;padding:17px 18px;transition:transform .18s ease,border-color .18s ease,background .18s ease}
+      #options-container button:hover{transform:translateX(3px);border-color:#9aafc7;background:#f6f9fc}
+      footer{background:#0c1728!important}
+      footer a{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}
+      #fullscreen-btn{bottom:22px;right:22px;border:1px solid rgba(255,255,255,.2);box-shadow:0 12px 35px rgba(9,21,38,.28);transition:transform .2s ease,background .2s ease}
+      #fullscreen-btn:hover{transform:translateY(-2px)}
+      #back-to-top{position:fixed;right:25px;bottom:88px;z-index:90;width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 8px 24px rgba(12,28,49,.14);opacity:0;visibility:hidden;transform:translateY(8px);transition:.2s}
+      #back-to-top.visible{opacity:1;visibility:visible;transform:translateY(0)}
+      .section-kicker{letter-spacing:.16em}
+      @media(max-width:767px){
+        html{scroll-padding-top:100px} header .h-16{height:70px} section.py-20{padding-top:66px;padding-bottom:66px}
+        section.relative.min-h-\[600px\]{min-height:690px!important}
+        .hero-overlay{background:linear-gradient(180deg,rgba(8,20,37,.78),rgba(8,20,37,.93))}
+        section.relative.min-h-\[600px\] .grid.grid-cols-3{gap:7px}
+        section.relative.min-h-\[600px\] .grid.grid-cols-3>div{padding:10px 8px}
+        section.relative.min-h-\[600px\] .grid.grid-cols-3 p:first-child{font-size:20px}
+        #fullscreen-btn{right:14px;bottom:14px;padding:11px 14px}
+        #back-to-top{right:17px;bottom:75px}
+      }
+      @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+    </style>
+
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased selection:bg-chile-red selection:text-white">
+    <button id="back-to-top" type="button" aria-label="Retour en haut" title="Retour en haut"><i class="fa-solid fa-arrow-up"></i></button>
 
     <!-- Barre d'alerte supérieure style portail gouvernemental (SENAPRED) -->
     <div class="bg-chile-navy text-white text-xs sm:text-sm py-2 px-4 border-b border-slate-700">
@@ -1104,5 +1167,25 @@
     <div class="max-w-7xl mx-auto px-4 py-8 text-xs text-slate-500">
         <p><strong>Pour aller plus loin :</strong> consultez les consignes actualisées du <a class="underline" href="https://www.senapred.cl/" target="_blank" rel="noopener">SENAPRED</a> et les informations sismologiques du <a class="underline" href="https://www.sismologia.cl/" target="_blank" rel="noopener">Centro Sismológico Nacional</a>. Ce site est un support éducatif et ne remplace pas les consignes des autorités.</p>
     </div>
+
+    <script id="professional-interactions">
+      (() => {
+        const topButton = document.getElementById('back-to-top');
+        const updatePageChrome = () => {
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          const progress = max > 0 ? window.scrollY / max : 0;
+          document.documentElement.style.setProperty('--scroll-progress', progress.toFixed(4));
+          if (topButton) topButton.classList.toggle('visible', window.scrollY > 520);
+        };
+        window.addEventListener('scroll', updatePageChrome, {passive:true});
+        window.addEventListener('resize', updatePageChrome);
+        updatePageChrome();
+        topButton?.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+        document.querySelectorAll('#mobile-menu a').forEach(link => link.addEventListener('click', () => {
+          document.getElementById('mobile-menu')?.classList.add('hidden');
+        }));
+      })();
+    </script>
+
 </body>
 </html>
